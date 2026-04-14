@@ -1,0 +1,180 @@
+<!-- end of page content -->
+</div>
+</main>
+
+
+<!-- active class for navbar -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+
+    const currentPath = window.location.pathname;
+
+    document.querySelectorAll(".sidebar-nav .nav-link").forEach(link => {
+
+      const linkPath = link.getAttribute("href");
+
+      // Remove active first
+      link.classList.remove("active");
+
+      if (linkPath === "/admin") {
+        // Dashboard only exact match
+        if (currentPath === "/admin") {
+          link.classList.add("active");
+        }
+      } else if (linkPath !== "#" && currentPath.startsWith(linkPath)) {
+        // Other pages
+        link.classList.add("active");
+      }
+
+    });
+
+  });
+</script>
+
+
+
+
+
+
+<!-- //ck editor  -->
+<script>
+  document.querySelectorAll('.editor').forEach((element) => {
+    ClassicEditor
+      .create(element)
+      .then(editor => {
+
+        const editable = editor.ui.view.editable.element;
+
+        editable.style.height = "auto";
+        editable.style.overflowY = "hidden";
+
+        editable.addEventListener("input", () => {
+          editable.style.height = "auto";
+          editable.style.height = editable.scrollHeight + "px";
+        });
+
+      })
+      .catch(error => console.error(error));
+  });
+
+</script>
+
+<!-- Bootstrap JS (includes Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // All DOM queries / event wiring are run after DOM ready to avoid timing issues.
+  document.addEventListener('DOMContentLoaded', () => {
+    const body = document.body;
+    const collapseBtn = document.getElementById('collapseSidebar');
+    const collapseIcon = document.getElementById('collapseIcon');
+    const toggleBtn = document.getElementById('toggleSidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    const mainContent = document.getElementById('mainContent');
+
+    // Apply collapsed state (and persist)
+    function applyCollapseState(state) {
+      if (state) {
+        body.classList.add('sidebar-collapsed');
+        if (collapseIcon && collapseIcon.classList.contains('fa-angle-double-left')) {
+          collapseIcon.classList.replace('fa-angle-double-left', 'fa-angle-double-right');
+        } else if (collapseIcon && !collapseIcon.classList.contains('fa-angle-double-right')) {
+          // ensure correct icon if unknown
+          collapseIcon.classList.add('fa-angle-double-right');
+        }
+        collapseBtn?.setAttribute('aria-pressed', 'true');
+      } else {
+        body.classList.remove('sidebar-collapsed');
+        if (collapseIcon && collapseIcon.classList.contains('fa-angle-double-right')) {
+          collapseIcon.classList.replace('fa-angle-double-right', 'fa-angle-double-left');
+        } else if (collapseIcon && !collapseIcon.classList.contains('fa-angle-double-left')) {
+          collapseIcon.classList.add('fa-angle-double-left');
+        }
+        collapseBtn?.setAttribute('aria-pressed', 'false');
+      }
+      try { localStorage.setItem('sidebarCollapsed', state ? '1' : '0'); } catch (e) { /* ignore */ }
+    }
+
+    // initialize from localStorage (default: expanded)
+    const saved = (function () { try { return localStorage.getItem('sidebarCollapsed'); } catch (e) { return null; } })();
+    applyCollapseState(saved === '1');
+
+    // Toggle collapse (desktop)
+    collapseBtn?.addEventListener('click', () => {
+      applyCollapseState(!body.classList.contains('sidebar-collapsed'));
+    });
+
+    // Mobile open - lock scroll, set aria
+    toggleBtn?.addEventListener('click', () => {
+      body.classList.add('sidebar-open');
+      overlay?.setAttribute('aria-hidden', 'false');
+      if (mainContent) mainContent.setAttribute('aria-hidden', 'true');
+      // lock background scroll (remember original overflow to restore)
+      body.dataset._origOverflow = body.style.overflow || '';
+      body.style.overflow = 'hidden';
+    });
+
+    // Close mobile sidebar
+    function closeMobile() {
+      body.classList.remove('sidebar-open');
+      overlay?.setAttribute('aria-hidden', 'true');
+      if (mainContent) mainContent.setAttribute('aria-hidden', 'false');
+      // restore overflow
+      if (body.dataset._origOverflow !== undefined) {
+        body.style.overflow = body.dataset._origOverflow;
+        delete body.dataset._origOverflow;
+      } else {
+        body.style.overflow = '';
+      }
+    }
+    overlay?.addEventListener('click', closeMobile);
+
+    // Close sidebar on Escape
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && body.classList.contains('sidebar-open')) closeMobile();
+    });
+
+    // On small screens, hide sidebar after clicking a nav link (better UX)
+    document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 992) closeMobile();
+      });
+    });
+
+    // small search stub
+    window.doSearch = function () {
+      const q = (document.getElementById('q')?.value || '').trim();
+      if (!q) return;
+      console.log('Search for:', q);
+      // Replace with actual navigation/search logic
+    };
+
+    // animate nav items in
+    const links = document.querySelectorAll('.nav-link');
+    links.forEach((el, idx) => setTimeout(() => el.classList.add('show'), idx * 40));
+
+    // set year
+    const yearEl = document.getElementById('curYear');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // on resize: if switching to desktop ensure no lingering mobile state
+    function onResize() {
+      if (window.innerWidth >= 992) {
+        // ensure overlay/lock removed
+        closeMobile();
+      }
+    }
+    window.addEventListener('resize', onResize);
+
+    // cleanup on page unload (best-effort)
+    window.addEventListener('beforeunload', () => {
+      try {
+        body.style.overflow = '';
+        body.classList.remove('sidebar-open');
+      } catch (e) { }
+    });
+  });
+</script>
+</body>
+
+</html>

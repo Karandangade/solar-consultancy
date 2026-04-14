@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin • Best Store</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Inter font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!--  -->
+  <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
+
+  <style>
+    :root {
+      --sidebar-width: 240px;
+      --sidebar-collapsed: 72px;
+
+      --sidebar-bg: linear-gradient(180deg, #4a3d52 0%, #1f2937 100%);
+      --accent: #f59e0b;
+      /* Golden Solar */
+      --accent-2: #38bdf8;
+      /* Sky Blue */
+      --muted: #9ca3af;
+
+      --topbar-h: 64px;
+      --footer-h: 72px;
+      --radius: 14px;
+      --ease: cubic-bezier(.2, .9, .3, 1);
+    }
+
+
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #edeff0 0%, #edeff0 100%);
+      color: #0b1b26;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: var(--sidebar-width);
+      min-width: var(--sidebar-width);
+      background: var(--sidebar-bg);
+      color: #e6eef6;
+      z-index: 1100;
+      /* above overlay & topbar */
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      transition: width .28s var(--ease), transform .28s var(--ease);
+      border-right: 1px solid rgba(255, 255, 255, .03);
+    }
+
+    body.sidebar-collapsed .sidebar {
+      width: var(--sidebar-collapsed);
+      min-width: var(--sidebar-collapsed);
+    }
+
+    .brand {
+      display: flex;
+      gap: .75rem;
+      align-items: center;
+      padding: 1.1rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, .03);
+    }
+
+    .brand .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #021018;
+    }
+
+    body.sidebar-collapsed .brand .text {
+      display: none;
+    }
+
+    .sidebar-nav {
+      padding: 1rem .6rem 2rem;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .68rem .9rem;
+      border-radius: 10px;
+      color: rgba(255, 255, 255, .95);
+      text-decoration: none;
+      margin: .38rem .45rem;
+      transition: transform .18s var(--ease), background .18s var(--ease);
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .nav-link.show {
+      opacity: 1;
+      transform: none;
+      transition: opacity .35s var(--ease), transform .35s var(--ease);
+    }
+
+    .nav-link i {
+      width: 22px;
+      text-align: center;
+      font-size: 1.05rem;
+    }
+
+    .nav-link .nav-text {
+      font-weight: 600;
+    }
+
+    .nav-link .meta {
+      margin-left: auto;
+      font-size: .78rem;
+      color: rgba(255, 255, 255, .85);
+      background: rgba(255, 255, 255, .06);
+      padding: .18rem .46rem;
+      border-radius: 8px;
+    }
+
+    .nav-link:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, .03);
+      box-shadow: 0 6px 18px rgba(8, 12px, 16, .12);
+      text-decoration: none;
+    }
+
+    .nav-link.active {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), rgba(101, 88, 88, 0.03));
+      box-shadow: inset 4px 0 0 var(--accent);
+    }
+
+    .section-title {
+      color: var(--muted);
+      font-size: .75rem;
+      padding: .6rem 1rem;
+      margin-top: .35rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1050;
+      height: var(--topbar-h);
+      margin-left: var(--sidebar-width);
+      width: calc(100% - var(--sidebar-width));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .6rem 1rem;
+      background: rgba(255, 255, 255, .85);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(10, 22, 30, .04);
+      transition: margin-left .28s var(--ease), width .28s var(--ease);
+    }
+
+    body.sidebar-collapsed .topbar {
+      margin-left: var(--sidebar-collapsed);
+      width: calc(100% - var(--sidebar-collapsed));
+    }
+
+    .search {
+      max-width: 520px;
+      width: 100%;
+    }
+
+    .icon-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: #fbfdfe;
+      border: 1px solid #eef6fb;
+      color: #3b5566;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .badge-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ff6b6b;
+      margin-left: .35rem;
+      box-shadow: 0 2px 6px rgba(255, 105, 105, .28);
+    }
+
+    .user-toggle {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .user-toggle img {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      object-fit: cover;
+    }
+
+    /* overlay - sits above page content and under the sidebar */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 10, .36);
+      z-index: 1055;
+      /* must be below sidebar (1100) but above topbar (1050) */
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s var(--ease);
+    }
+
+    body.sidebar-open .sidebar-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* page wrapper */
+    .page-wrap {
+      margin-left: var(--sidebar-width);
+      padding: 1.25rem;
+      padding-bottom: calc(var(--footer-h) + 1rem);
+      /* ensure content not hidden by fixed footer */
+      width: calc(100% - var(--sidebar-width));
+      transition: margin-left .28s var(--ease), width .28s var(--ease);
+      min-height: calc(100vh - var(--topbar-h) - var(--footer-h));
+    }
+
+    body.sidebar-collapsed .page-wrap {
+      margin-left: var(--sidebar-collapsed);
+      width: calc(100% - var(--sidebar-collapsed));
+    }
+
+    @media (max-width:991.98px) {
+      .sidebar {
+        transform: translateX(-100%);
+        /* hide offscreen */
+      }
+
+      body.sidebar-open .sidebar {
+        transform: translateX(0);
+      }
+
+      .topbar,
+      .page-wrap {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      body.sidebar-collapsed .topbar,
+      body.sidebar-collapsed .page-wrap {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+
+    /* minimal scrollbar */
+    .sidebar::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, .035);
+      border-radius: 20px;
+    }
+
+
+    @media (max-width:991.98px) {
+      .admin-footer {
+        left: 0;
+        width: 100%;
+      }
+    }
+
+    /* small helper */
+    .small-muted {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* ===== COLLAPSED SIDEBAR ICON-ONLY MODE ===== */
+
+    body.sidebar-collapsed .nav-link {
+      justify-content: center;
+      padding: .75rem 0;
+    }
+
+    body.sidebar-collapsed .nav-link .nav-text,
+    body.sidebar-collapsed .nav-link .meta,
+    body.sidebar-collapsed .section-title {
+      display: none !important;
+    }
+
+    body.sidebar-collapsed .nav-link i {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+
+
+
+
+    /* ===== Reusable Page Header ===== */
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 25px;
+      margin: 20px 0;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #1e90ff, #6f42c1);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 600;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .page-header i {
+      font-size: 24px;
+      opacity: 0.9;
+    }
+
+
+    /* Form Separator */
+    .form-separator {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #6f42c1, transparent);
+      margin: 30px 0;
+    }
+
+
+    /* ck editor */
+    /* Main Editor Wrapper */
+    .ck-editor {
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    /* Toolbar Styling */
+    .ck-toolbar {
+      background: linear-gradient(135deg, #f8fafc, #eef2f7) !important;
+      border: 1px solid #e2e8f0 !important;
+      border-bottom: none !important;
+      padding: 8px 12px !important;
+    }
+
+    /* Editable Area */
+    .ck-editor__editable {
+      min-height: 100px !important;
+      padding: 18px !important;
+      line-height: 1.7 !important;
+      height: auto !important;
+      max-height: none !important;
+      overflow-y: hidden !important;
+    }
+
+
+    /* Focus Effect */
+    .ck-editor__editable:focus {
+      border-color: #0d6efd !important;
+      box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15) !important;
+    }
+
+    /* Placeholder Styling */
+    .ck-editor__editable::placeholder {
+      color: #94a3b8 !important;
+      font-style: italic;
+    }
+
+
+    /* ===================================================
+       SHARED ADMIN PAGE STYLES
+       (reusable across all admin pages — no duplication)
+    =================================================== */
+
+    /* Card / Panel */
+    .admin-page-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+      margin-bottom: 20px;
+    }
+
+    /* Section heading inside card */
+    .admin-section-title {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #6f42c1;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    /* Form label */
+    .admin-form-label {
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    /* Form control */
+    .admin-form-control {
+      border-radius: 8px;
+      padding: 10px 14px;
+      border: 1px solid #ddd;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    .admin-form-control:focus {
+      border-color: #6f42c1;
+      box-shadow: 0 0 0 0.15rem rgba(111, 66, 193, .25);
+    }
+
+    /* Image / Video preview box */
+    .admin-image-preview-box {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+      height: 160px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px dashed #dcdcdc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8f9fa;
+      transition: 0.3s;
+      margin-bottom: 10px;
+    }
+
+    .admin-image-preview-box img,
+    .admin-image-preview-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .admin-image-preview-box:hover {
+      border-color: #6f42c1;
+    }
+
+    /* Save / submit button */
+    .admin-btn-save {
+      background: linear-gradient(90deg, #1e90ff, #6f42c1);
+      border: none;
+      padding: 11px 35px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    .admin-btn-save:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+      color: #fff;
+    }
+
+    /* Responsive for shared styles */
+    @media(max-width: 992px) {
+      .admin-page-card {
+        padding: 20px;
+      }
+
+      .admin-image-preview-box {
+        max-width: 100%;
+        height: 200px;
+      }
+    }
+
+    @media(max-width: 768px) {
+      .admin-page-card {
+        padding: 18px;
+        margin-bottom: 15px;
+      }
+
+      .admin-section-title {
+        font-size: 16px;
+        margin-bottom: 12px;
+      }
+
+      .admin-form-label {
+        font-size: 13px;
+      }
+
+      .admin-form-control {
+        font-size: 13px;
+        padding: 9px 12px;
+      }
+
+      .admin-btn-save {
+        width: 100%;
+        padding: 12px;
+      }
+    }
+
+    @media(max-width: 576px) {
+      .admin-page-card {
+        padding: 15px;
+      }
+
+      .page-header {
+        font-size: 18px;
+        padding: 14px 18px;
+      }
+    }
+  </style>
+</head>
+<!-- company_logo(company_id,logo,title) -->
+<!-- admin(admin_id,firstname,lastname,email,mobile,location,image,pass,token) -->
+
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar" role="navigation" aria-label="Main sidebar">
+    <div class="brand" role="banner">
+      <div class="logo" aria-hidden="true"><img src="/uploads/<%- company_logo.logo %>"
+          style="width: 100%; height: 100%; object-fit: cover;border-radius: 25%;" alt=""></div>
+      <div class="text">
+        <a href="/admin/company_logo" style="text-decoration: none; color: #fff;">
+          <div class="name"><%- company_logo.title %></div>
+
+          <div class="sub small text-sm text-secondary ">Admin Panel</div>
+        </a>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Sidebar menu">
+      <a href="/admin/dashboard" class="nav-link" id="nav-dashboard">
+        <i class="fa fa-tachometer-alt"></i>
+        <span class="nav-text">Dashboard</span>
+      </a>
+
+      <a href="/admin" class="nav-link" id="nav-home">
+        <i class="fa fa-home"></i>
+        <span class="nav-text">Home</span>
+      </a>
+
+
+      <a href="/admin/project" class="nav-link" id="nav-project">
+        <i class="fa fa-project-diagram"></i>
+        <span class="nav-text">Projects</span>
+      </a>
+
+      <a href="/admin/service" class="nav-link" id="nav-service">
+        <i class="fa fa-cogs"></i>
+        <span class="nav-text">Services</span>
+      </a>
+
+
+      <a href="/admin/user_message" class="nav-link" id="nav-messages"><i class="fa fa-envelope"></i><span
+          class="nav-text">Messages</span></a>
+
+      <a href="/admin/stats" class="nav-link" id="nav-stats"><i class="fa fa-chart-bar"></i><span
+          class="nav-text">Stats(Graph)</span></a>
+
+
+
+      <a href="/admin/contact" class="nav-link" id="nav-contact"><i class="fa fa-phone"></i><span
+          class="nav-text">Contact</span></a>
+
+
+
+      <a href="/admin/solar_settings" class="nav-link" id="nav-solar-settings">
+        <i class="fas fa-solar-panel"></i>
+        <span class="nav-text">Solar Settings</span>
+      </a>
+
+      <div class="section-title">Settings</div>
+      <a href="/admin/logout" class="nav-link"><i class="fa fa-sign-out-alt"></i><span
+          class="nav-text">Logout</span></a>
+    </nav>
+  </aside>
+
+
+
+  <!-- overlay for mobile -->
+  <div class="sidebar-overlay" id="sidebarOverlay" tabindex="-1" aria-hidden="true"></div>
+
+  <!-- TOPBAR -->
+  <header class="topbar d-flex align-items-center" role="banner">
+    <div class="d-flex align-items-center gap-2">
+      <!-- Mobile open -->
+      <button id="toggleSidebar" class="btn icon-btn d-lg-none" aria-label="Open sidebar" title="Open sidebar">
+        <i class="fa fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <!-- Desktop collapse -->
+      <button id="collapseSidebar" class="btn icon-btn d-none d-lg-inline-flex" aria-label="Collapse sidebar"
+        title="Collapse sidebar" aria-pressed="false">
+        <i id="collapseIcon" class="fa fa-angle-double-left" aria-hidden="true"></i>
+      </button>
+
+
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+
+      <div class="dropdown ms-2">
+        <a href="#" class="user-toggle" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false">
+          <img src="/uploads/<%- admin[0].image %>" alt="Admin avatar">
+          <div class="d-none d-md-block text-dark text-start">
+          </div>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+          <li><a class="dropdown-item" href="/admin/profile"><i class="fa fa-user me-2"></i>Profile</a></li>
+          <li><a class="dropdown-item" href="#"><i class="fa fa-cog me-2"></i>Settings</a></li>
+          <li>
+            <hr class="dropdown-divider">
+          </li>
+          <li><a class="dropdown-item text-danger" href="#"><i class="fa fa-sign-out-alt me-2"></i>Sign out</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE CONTENT -->
+  <main class="page-wrap" id="mainContent" role="main">
+    <div class="container-fluid">
+      <!-- your page content begins here -->

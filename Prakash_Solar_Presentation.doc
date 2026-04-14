@@ -1,0 +1,419 @@
+
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>Prakash Solar Energy Presentation</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; }
+  .page { page-break-after: always; padding: 40px; min-height: 800px; display: block; clear: both; }
+  h1.slide-title { color: #f39c12; font-size: 32pt; border-bottom: 3px solid #f39c12; padding-bottom: 15px; margin-bottom: 20px; }
+  h2.slide-subtitle { color: #2c3e50; font-size: 20pt; margin-bottom: 30px; font-weight: normal; }
+  ul.slide-content { font-size: 18pt; line-height: 2.0; color: #34495e; padding-left: 40px; }
+  li { margin-bottom: 25px; }
+  .speaker-notes { margin-top: 80px; padding: 25px; background-color: #f8f9fa; border-left: 6px solid #2980b9; font-size: 14pt; color: #555; }
+  .speaker-notes strong { font-size: 16pt; color: #2980b9; margin-bottom: 10px; display:inline-block; }
+  .slide-footer { margin-top: 60px; padding-top: 20px; font-size: 11pt; color: #bdc3c7; text-align: right; border-top: 1px solid #eee; }
+  .cover-page { text-align: center; padding-top: 200px; page-break-after: always; min-height: 800px; }
+  .cover-title { font-size: 52pt; color: #e67e22; font-weight: bold; margin-bottom: 20px;}
+  .cover-subtitle { font-size: 28pt; color: #34495e; margin-bottom: 80px; text-transform: uppercase; letter-spacing: 2px;}
+</style>
+</head>
+<body>
+
+<div class="cover-page">
+    <div class="cover-title">Prakash Solar Energy</div>
+    <div class="cover-subtitle">Project Presentation & Technical Report</div>
+    <div style="font-size: 18pt; color: #7f8c8d; margin-top: 150px;">Complete 30-Page Walkthrough inside Microsoft Word</div>
+    <div style="font-size: 14pt; color: #95a5a6; margin-top: 20px;">Architecture, Features, Interfaces, and Future Scope</div>
+</div>
+
+    <div class="page">
+        <h1 class="slide-title">Slide 1: Prakash Solar Energy</h1>
+        <h2 class="slide-subtitle">Complete CMS and Solar Estimation Platform</h2>
+        <ul class="slide-content">
+            <li>Project Presentation & Technical Overview</li><li>A Comprehensive Node.js & MySQL Solution</li><li>Empowering Sustainable Energy Adoption</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            Welcome to the official presentation for the Prakash Solar Energy platform. This comprehensive document outlines our business objectives, technological architecture, core features, and system workflows. It serves as an in-depth guide to understanding how our platform bridges the gap between clean energy providers and end consumers.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 1</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 2: Executive Summary</h1>
+        <h2 class="slide-subtitle">Empowering Clean Energy Adoption</h2>
+        <ul class="slide-content">
+            <li>Dual-purpose web application for customer engagement and content management.</li><li>Integrates a dynamic Solar Calculator for instant cost and ROI estimates.</li><li>Facilitates lead generation through automated enquiry systems.</li><li>Scalable architecture designed for modern energy business needs.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            The executive summary highlights the core purpose of the project. It acts as a powerful marketing and sales tool for the business owner, whilst giving the end user full transparency into the costs and benefits of transitioning to solar power.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 2</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 3: Introduction to Solar Energy</h1>
+        <h2 class="slide-subtitle">The Future of Power Generation</h2>
+        <ul class="slide-content">
+            <li>Solar power provides a clean, infinite, and sustainable energy source.</li><li>Reduces reliance on the traditional fossil-fuel grid.</li><li>Lowers long-term electricity costs for homes and businesses.</li><li>Provides energy security and minimizes carbon footprint.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            Before diving into the platform, we establish the 'why'. Solar energy isn't just an environmentally friendly option; it's a long-term financial investment that ensures energy security against rising grid prices.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 3</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 4: About Prakash Solar Energy</h1>
+        <h2 class="slide-subtitle">Pioneering Renewable Excellence</h2>
+        <ul class="slide-content">
+            <li>Established leader in solar installations across multiple sectors.</li><li>Proven track record with hundreds of completed projects.</li><li>Focuses on transparency, efficiency, and customer satisfaction.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            Here we introduce the company itself. The platform reflects their established reputation by providing a professional, polished portal that highlights their vast experience.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 4</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 5: Our Vision & Mission</h1>
+        <h2 class="slide-subtitle">Democratizing Access to Clean Power</h2>
+        <ul class="slide-content">
+            <li>Vision: To be the leading facilitator of India's sustainable energy future.</li><li>Mission: To deliver affordable, high-efficiency solar solutions.</li><li>Focus on long-term performance guarantees and transparent pricing.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            The vision and mission elements are built directly into the platform's 'About Us' CMS module, allowing the administrative team to continuously update their corporate messaging.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 5</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 6: The Problem Statement</h1>
+        <h2 class="slide-subtitle">Hurdles in Solar Adoption</h2>
+        <ul class="slide-content">
+            <li>Customers lack immediate, personalized estimates for solar installation costs.</li><li>Businesses struggle to manage diverse leads and sales pipelines efficiently.</li><li>Static websites fail to engage users or convey complex ROI algorithms.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            The problem statement defines exactly why this application was built. Traditional websites are static, requiring users to call for any basic pricing data, which leads to a massive drop-off in potential leads.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 6</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 7: Proposed Solution: The Platform</h1>
+        <h2 class="slide-subtitle">An Interactive, Data-Driven Hub</h2>
+        <ul class="slide-content">
+            <li>A dynamically rendered web platform powered by Node.js.</li><li>Features real-time calculator logic using backend administrative variables.</li><li>Includes a full Content Management System (CMS) for instant website updates.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            Our solution is a two-sided platform. The front-end serves as a dynamic brochure and calculation tool, while the back-end serves as the brain, giving the business owner absolute control over the platform's data.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 7</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 8: Key Objectives of the App</h1>
+        <h2 class="slide-subtitle">Drive Leads, Educate Users</h2>
+        <ul class="slide-content">
+            <li>Increase user engagement through interactive UI elements like calculators.</li><li>Automate customer communications (e.g., email confirmations via Nodemailer).</li><li>Provide the admin with zero-code update capabilities for website content.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            These objectives guided the development. Every feature, from the dynamic homepage slider to the secure admin login, was built specifically to either increase lead capture or simplify business operations.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 8</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 9: Target Audience & Market</h1>
+        <h2 class="slide-subtitle">Who We Serve</h2>
+        <ul class="slide-content">
+            <li>Residential Homeowners looking to cut electricity bills.</li><li>Commercial & Industrial entities needing large-scale power autonomy.</li><li>Government and Educational institutions requiring sustainable infrastructure.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            The platform's portfolio and services sections are compartmentalized exactly to cater to these three distinct groups, allowing users to filter projects that match their specific needs.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 9</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 10: Why Choose Us?</h1>
+        <h2 class="slide-subtitle">Defining Our Competitive Edge</h2>
+        <ul class="slide-content">
+            <li>End-to-end solar solutions: Consultation, Installation, Maintenance.</li><li>Dynamic pricing models transparently calculating available government subsidies.</li><li>Proven ROI matrices built directly into the customer-facing experience.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            This unique selling proposition (USP) is visually represented on the homepage. The 'Why Choose Us' section is entirely CMS-driven, allowing the business to pivot its marketing strategy effortlessly.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 10</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 11: Core Services: Rooftop Solar</h1>
+        <h2 class="slide-subtitle">Customized Systems for Buildings</h2>
+        <ul class="slide-content">
+            <li>Designed for residential homes and commercial office spaces.</li><li>Grid-tied and Off-grid systems tailored to local infrastructure.</li><li>Backed by a 25-year structural and performance warranty.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            The Rooftop Solar service is the bread and butter of the company. The platform details these offerings with high-quality uploaded imagery managed directly by the admin.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 11</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 12: Core Services: Ground Mounted</h1>
+        <h2 class="slide-subtitle">Utility-Scale Solar Farms</h2>
+        <ul class="slide-content">
+            <li>High-efficiency panels configured for max exposure on open land.</li><li>Ideal for heavy industrial applications or power pooling.</li><li>Easily expandable modular arrays.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            For industrial clients navigating the site, the ground-mounted service outlines heavy-duty solutions. The platform allows admins to highlight specific 'mega-projects' under this category.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 12</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 13: Core Services: O&M</h1>
+        <h2 class="slide-subtitle">Operations and Maintenance</h2>
+        <ul class="slide-content">
+            <li>24/7 monitoring and performance analytics.</li><li>Scheduled panel cleaning and structural safety inspections.</li><li>Emergency support and rapid inverter replacement.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            Post-installation support is crucial. The O&M service offering ensures customers that Prakash Solar Energy is a lifelong partner, not just a one-time vendor.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 13</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 14: Project Portfolio Showcase</h1>
+        <h2 class="slide-subtitle">Documenting Success Stories</h2>
+        <ul class="slide-content">
+            <li>Categorized galleries: Residential, Commercial, Healthcare, Government.</li><li>Visual proof of concept with high-resolution site photography.</li><li>Categorization helps users find relatable benchmarks.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            The CMS contains a dedicated 'Projects' manager where new installations are regularly uploaded. This keeps the website fresh and provides SEO benefits through continuously changing content.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 14</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 15: Platform Features: End-User Perspective</h1>
+        <h2 class="slide-subtitle">Engaging, Seamless, Informative</h2>
+        <ul class="slide-content">
+            <li>Responsive UI scaling flawlessly from mobile to desktop screens.</li><li>Dynamic Hero Videos providing instant visual hook.</li><li>Interactive FAQ section addressing common solar myths.</li><li>One-click 'Get in Touch' and enquiry generation.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            From the second a user lands on the page, the goal is retention. The use of EJS allows dynamic data (like total 'energy saved') to render instantly, proving the company's legitimacy.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 15</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 16: Platform Features: Administrator Perspective</h1>
+        <h2 class="slide-subtitle">Total Control, Zero Coding</h2>
+        <ul class="slide-content">
+            <li>Secure session-based login with OTP-based password recovery.</li><li>CRUD (Create, Read, Update, Delete) interfaces for all visual assets.</li><li>Lead tracking table displaying all recent user direct messages.</li><li>History logs tracking pricing and subsidy variable changes.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            The admin dashboard is the command center. With express-session managing authentication, the business owner safely manipulates the public website's database without touching a single line of code.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 16</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 17: Interactive Solar Calculator</h1>
+        <h2 class="slide-subtitle">The Flagship Feature</h2>
+        <ul class="slide-content">
+            <li>Users input merely their Monthly Bill (₹) and Pincode.</li><li>System calculates required System Size (kW) instantly.</li><li>Generates approximate Roof Area required in square feet/meters.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            This is the core conversion tool. Instead of asking users to understand kW capacities, the tool intelligently reverses the math starting from a dollar/rupee amount the user is familiar with (their bill).
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 17</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 18: Solar Calculator: Cost & ROI</h1>
+        <h2 class="slide-subtitle">Transparent Financial Modeling</h2>
+        <ul class="slide-content">
+            <li>Calculates Total Gross Cost based on live admin cost-per-kW variables.</li><li>Applies tiered governmental subsidies based on calculated system size.</li><li>Displays projected Monthly EMI based on live interest tenure constraints.</li><li>Outputs projected ROI timeline and payback periods.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            Transparency builds trust. By dynamically pulling variables from the 'solar_settings' table, the output is always accurate to the current market rate, mitigating awkward sales conversations later.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 18</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 19: Lead Generation Engine</h1>
+        <h2 class="slide-subtitle">Capturing and Nurturing Prospects</h2>
+        <ul class="slide-content">
+            <li>Integrated contact forms routed directly to the MySQL database.</li><li>Automated Nodemailer response ensuring the user feels heard.</li><li>Admins view all leads in a tabular dashboard for easy follow-up.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            A beautiful website is useless without conversion. The lead engine captures user data securely, acknowledges them via email, and logs their details for the sales team, completing the CRM loop.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 19</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 20: Technology Stack: Frontend</h1>
+        <h2 class="slide-subtitle">EJS & Vanilla Excellence</h2>
+        <ul class="slide-content">
+            <li>EJS (Embedded JavaScript) for powerful server-side HTML rendering.</li><li>Vanilla CSS and JavaScript for lightning-fast DOM manipulation.</li><li>Responsive design paradigms utilizing standard media queries.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            EJS was chosen specifically for its seamless integration with Express. It allows us to inject MySQL database records directly into HTML templates before they even reach the user's browser.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 20</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 21: Technology Stack: Backend Environment</h1>
+        <h2 class="slide-subtitle">Node.js & Express.js</h2>
+        <ul class="slide-content">
+            <li>Node.js runtime for fast, non-blocking asynchronous operations.</li><li>Express.js framework for clean, semantic API routing.</li><li>Middleware integration: body-parser, express-session, express-fileupload.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            The backend represents a modern standard in JavaScript web development. The use of robust middleware handles complex operations like multipart file uploads for the CMS flawlessly.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 21</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 22: Tech Stack: Database Management</h1>
+        <h2 class="slide-subtitle">Relational Data via MySQL</h2>
+        <ul class="slide-content">
+            <li>MySQL relational database prioritizing data integrity.</li><li>Promisified queries (util.promisify) enabling clean async/await syntax.</li><li>Strictly normalized schema prevents data redundancy.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            MySQL provides the structure required for a CMS. The custom async/await wrapper around the traditional MySQL driver ensures our route controllers remain highly readable and free of 'callback hell'.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 22</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 23: Application Architecture (MVC)</h1>
+        <h2 class="slide-subtitle">Model-View-Controller Paradigm</h2>
+        <ul class="slide-content">
+            <li>Controllers (Routes/Admin & Routes/User) handle business logic.</li><li>Views (EJS files) handle presentation.</li><li>Models (Database Schema) handle data state.</li><li>Public folder strictly routes static assets (CSS, Images).</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            Following MVC principles ensures the codebase remains maintainable. If a new developer is onboarded, they can instantly identify where routing logic ends and visual rendering begins.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 23</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 24: Database Schema Design</h1>
+        <h2 class="slide-subtitle">15-Table Normalized Structure</h2>
+        <ul class="slide-content">
+            <li>Delineated tables for 'About', 'Contact', 'Services', and 'Projects'.</li><li>Dedicated 'Admin' table holding bcrypt-hashed credentials.</li><li>Tracker tables like 'solar_settings_history' for auditing.</li><li>Relates interconnected components like 'Project' and 'Hero Banners'.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            The database isn't just a basic data dump. It's sophisticated enough to track setting histories, meaning if an admin accidentally corrupts the pricing calculator, historical data is retained.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 24</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 25: Admin CMS: Media Management</h1>
+        <h2 class="slide-subtitle">Rich Content Control</h2>
+        <ul class="slide-content">
+            <li>express-fileupload captures multimedia requests securely.</li><li>Generates unique filenames (timestamps) to prevent cache and overwrite collsions.</li><li>Safely stores high-resolution `.avif`, `.jpg`, and `.mp4` payloads.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            Media handling is usually a point of failure in custom apps. Here, utilizing timestamp-indexed file naming alongside secure routing ensures the public `/uploads` folder remains clean and optimized.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 25</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 26: Security & Authentication</h1>
+        <h2 class="slide-subtitle">Fortified Access Controls</h2>
+        <ul class="slide-content">
+            <li>Session validation middleware checks requests before triggering Admin routes.</li><li>Nodemailer generates secure 6-digit OTP tokens for forgot-password flows.</li><li>OTP validation relies on strict timestamp expiry windows (5 minutes).</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            Security is paramount since the admin portal controls live pricing parameters. The implementation of time-gated, email-delivered OTPs provides a modern two-factor safety net for account recovery.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 26</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 27: System Workflows: Public Users</h1>
+        <h2 class="slide-subtitle">The Acquisition Journey</h2>
+        <ul class="slide-content">
+            <li>1. User arrives on dynamically populated Homepage.</li><li>2. Explores educational FAQ and Project portfolios.</li><li>3. Uses the Solar Calculator to determine tailored financial ROI.</li><li>4. Submits an enquiry form directly attached to their specific interests.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            The user journey is strategically mapped to channel users from passive exploration into active engagement through the calculator, culminating in a highly qualified lead submission.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 27</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 28: System Workflows: Administrators</h1>
+        <h2 class="slide-subtitle">The Management Loop</h2>
+        <ul class="slide-content">
+            <li>1. Admin logs in securely to the Dashboard.</li><li>2. Reviews new user enquiries in the 'Messages' table.</li><li>3. Adjusts 'Solar Settings' pricing if market subsidies or costs change.</li><li>4. Uploads images of newly completed portfolio projects.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            The admin journey minimizes administrative overhead. Instead of emailing developers to change text or prices, the admin resolves operational updates in under five minutes natively.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 28</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 29: Future Enhancements</h1>
+        <h2 class="slide-subtitle">Scaling the Platform</h2>
+        <ul class="slide-content">
+            <li>Integration with mapping APIs (Google Maps API) for exact roof plotting.</li><li>Implementation of a Payment Gateway (Razorpay/Stripe) for deposit collection.</li><li>User accounts allowing clients to track their installation progress.</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            While the current platform is feature-rich, the architecture allows for seamless scaling. Future phases could transition the site from a brochure/lead-gen tool into a full customer-lifecycle portal.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 29</div>
+    </div>
+    
+    <div class="page">
+        <h1 class="slide-title">Slide 30: Conclusion & Q&A</h1>
+        <h2 class="slide-subtitle">Powering Tomorrow, Today</h2>
+        <ul class="slide-content">
+            <li>Prakash Solar Energy Web Application bridges the gap between complex energy math and customer comprehension.</li><li>Empowers businesses with complete, secure administrative autonomy.</li><li>Built on a robust, scalable Node.js and MySQL architecture.</li><li>Thank You for your time. Are there any questions?</li>
+        </ul>
+        <div class="speaker-notes">
+            <strong>Speaker Notes:</strong><br><br>
+            We conclude this presentation by reiterating the core triumphs of the platform: it simplifies the user experience while supercharging administrative capabilities. Thank you for viewing.
+        </div>
+        <div class="slide-footer">Prakash Solar Energy Project | Slide 30</div>
+    </div>
+    </body></html>

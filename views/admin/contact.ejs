@@ -1,0 +1,143 @@
+<%- include('navbar') %>
+
+    <style>
+        /* Contact Admin — page-specific only */
+        .contact-admin {
+            padding: 0;
+            margin-top: 0;
+        }
+    </style>
+
+
+    <div class="container contact-admin pb-4">
+
+        <form action="/admin/save_contact" method="POST" enctype="multipart/form-data">
+
+            <!-- ============================= -->
+
+            <div class="page-header">
+                <i class="fas fa-address-card"></i>
+                Contact › Manage Contact Details
+            </div>
+
+
+            <!-- Header Section -->
+            <!-- ============================= -->
+            <div class="admin-page-card">
+                <div class="admin-section-title">Contact Page Header Settings</div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <label class="admin-form-label">Contact Title</label>
+                        <input type="text" name="title" value="<%= contact?.title || '' %>"
+                            class="form-control admin-form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="admin-form-label">Subtitle</label>
+                        <input type="text" name="subtitle" value="<%= contact?.subtitle || '' %>"
+                            class="form-control admin-form-control">
+                    </div>
+
+                    <!-- Image Section -->
+                    <div class="col-md-6">
+                        <label class="admin-form-label">Header Image</label>
+
+                        <div class="admin-image-preview-box mb-3">
+                            <% if(contact && contact.contact_back_image){ %>
+                                <img id="previewImage" src="/uploads/<%= contact.contact_back_image %>"
+                                    alt="Contact Image">
+                                <% } else { %>
+                                    <img id="previewImage" src="https://via.placeholder.com/320x180?text=No+Image"
+                                        alt="Preview">
+                                    <% } %>
+                        </div>
+
+                        <input type="file" name="contact_back_image" class="form-control" onchange="previewFile(this)">
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- Form Separator -->
+            <div class="form-separator"></div>
+
+            <!-- ============================= -->
+            <!-- Contact Info Section -->
+            <!-- ============================= -->
+            <div class="admin-page-card">
+                <div class="admin-section-title">Contact Information</div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-12">
+                        <label class="admin-form-label">Address</label>
+                        <textarea name="address" rows="4"
+                            class="form-control admin-form-control editor"><%= contact?.address || '' %></textarea>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="admin-form-label">Mobile Number</label>
+                        <input type="text" name="mobile" value="<%= contact?.mobile || '' %>"
+                            class="form-control admin-form-control" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="admin-form-label">WhatsApp</label>
+                        <input type="text" name="whatsapp" value="<%= contact?.whatsapp || '' %>"
+                            class="form-control admin-form-control">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="admin-form-label">Email Address</label>
+                        <input type="email" name="email" value="<%= contact?.email || '' %>"
+                            class="form-control admin-form-control" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="admin-form-label">Google Map Link</label>
+                        <input type="text" name="map_location" value="<%= contact?.map_location || '' %>"
+                            class="form-control admin-form-control">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="admin-form-label">Facebook</label>
+                        <input type="text" name="facebook" value="<%= contact?.facebook || '' %>"
+                            class="form-control admin-form-control">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="admin-form-label">Instagram</label>
+                        <input type="text" name="instagram" value="<%= contact?.instagram || '' %>"
+                            class="form-control admin-form-control">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="text-center mb-3 mt-2">
+                <button type="submit" class="btn admin-btn-save">
+                    <i class="fa fa-save me-2"></i> Update Contact
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+
+    <script>
+        function previewFile(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('previewImage').src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+
+    <%- include('footer') %>

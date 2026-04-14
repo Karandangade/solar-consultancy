@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar Solutions</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #FFB74D;
+      --accent: #928361;
+      --dark: #1A3A5F;
+      --shadow: 0 6px 18px rgba(0, 0, 0, .12);
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      padding-top: 80px;
+    }
+
+    /* ===== NAVBAR ===== */
+    /* ===== NAVBAR HEIGHT FIX ===== */
+    .navbar-solar {
+      min-height: 70px;
+      /* proper navbar height */
+      background: linear-gradient(#fff 70%, #fff8e1);
+      box-shadow: var(--shadow);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    /* navbar brand alignment */
+    .navbar-brand {
+      padding: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    /* LOGO IMAGE PERFECT */
+    .logo-icon {
+      height: 80px;
+      /* ✅ balanced size */
+      width: auto;
+      object-fit: contain;
+      display: block;
+      /* 🔥 very important */
+    }
+
+    /* Tablet */
+    @media (max-width:992px) {
+      .logo-icon {
+        height: 70px;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width:768px) {
+      .logo-icon {
+        height: 60px;
+      }
+    }
+
+
+    /* Nav links */
+    .nav-link {
+      font-weight: 600;
+      color: var(--dark);
+      padding: .75rem 1rem;
+      position: relative;
+      text-align: center;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 5px;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transform: translateX(-50%);
+      transition: .3s;
+      border-radius: 10px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 60%;
+    }
+
+    /* CTA BUTTON */
+    .cta-button {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: .6rem 1.8rem;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 183, 77, .5);
+    }
+
+    /* Toggle */
+    .navbar-toggler {
+      border: none;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: none;
+    }
+
+    /* Mobile menu */
+    @media (max-width:991px) {
+      .navbar-collapse {
+        background: #fff;
+        padding: 1rem;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+      }
+
+      .cta-button {
+        width: 100%;
+        margin-top: 1rem;
+      }
+    }
+
+
+    /* NAV ITEM GAP */
+    .nav-gap {
+      margin-right: 12px;
+    }
+
+    @media (min-width: 992px) {
+      .nav-gap {
+        margin-right: 18px;
+      }
+    }
+
+
+
+    .section-title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 0.6rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72px;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      border-radius: 2px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar-solar navbar navbar-expand-lg navbar-light navbar-solar">
+    <div class="container">
+
+      <!-- LOGO -->
+      <a class="navbar-brand" href="/">
+        <img src="/uploads/<%- company_logo.logo %>" class="logo-icon">
+      </a>
+
+      <!-- TOGGLER -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- MENU -->
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+
+          <li class="nav-item nav-gap">
+            <a class="nav-link active" href="/">Home</a>
+          </li>
+
+          <li class="nav-item nav-gap">
+            <a class="nav-link" href="/about">About</a>
+          </li>
+
+          <li class="nav-item nav-gap">
+            <a class="nav-link" href="/service">Services</a>
+          </li>
+
+          <li class="nav-item nav-gap">
+            <a class="nav-link" href="/project">Projects</a>
+          </li>
+
+          <li class="nav-item nav-gap">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+
+        </ul>
+
+        <a href="tel:<%= contact.mobile %>">
+          <button class="cta-button ms-lg-4 mt-3 mt-lg-0">
+            <i class="fa-solid fa-phone"></i>
+            Call Now
+          </button>
+        </a>
+      </div>
+
+    </div>
+  </nav>

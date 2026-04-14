@@ -1,0 +1,528 @@
+<%- include("navbar") %>
+
+  <title>Solar Services | Professional Solutions</title>
+
+  <style>
+    /* ================= PARENT SCOPE ================= */
+    .solar-page {
+      --primary: #FFB74D;
+      --primary-dark: #F57C00;
+      --secondary: #1A3A5F;
+      --accent: #4FC3F7;
+      --dark: #0A1929;
+      --light: #F8F9FA;
+      --gray: #6C757D;
+      --success: #4CAF50;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, Helvetica, sans-serif;
+      background: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ================= BACKGROUND ================= */
+    .solar-page .background {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(135deg, #f8fafc, #e2e8f0, #f1f5f9);
+    }
+
+    .solar-page .shape {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 183, 77, .12);
+      animation: float 25s linear infinite;
+    }
+
+    .solar-page .shape:nth-child(1) {
+      width: 120px;
+      height: 120px;
+      top: 10%;
+      left: 5%
+    }
+
+    .solar-page .shape:nth-child(2) {
+      width: 80px;
+      height: 80px;
+      top: 70%;
+      left: 85%;
+      animation-duration: 18s
+    }
+
+    .solar-page .shape:nth-child(3) {
+      width: 150px;
+      height: 150px;
+      top: 30%;
+      left: 90%
+    }
+
+    .solar-page .shape:nth-child(4) {
+      width: 60px;
+      height: 60px;
+      top: 85%;
+      left: 10%
+    }
+
+    .solar-page .shape:nth-child(5) {
+      width: 100px;
+      height: 100px;
+      top: 20%;
+      left: 75%
+    }
+
+    @keyframes float {
+      0% {
+        transform: translate(0)
+      }
+
+      50% {
+        transform: translate(-20px, 30px)
+      }
+
+      100% {
+        transform: translate(0)
+      }
+    }
+
+    /* ================= LAYOUT ================= */
+    .solar-page .service-container {
+      display: flex;
+      max-width: 1300px;
+      margin: 60px auto;
+      background: rgba(255, 255, 255, .92);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .12);
+      animation: containerAppear 0.8s ease-out;
+    }
+
+    @keyframes containerAppear {
+      0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.98);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ================= SIDEBAR ================= */
+    .solar-page .sidebar {
+      width: 300px;
+      background: #f8fafc
+    }
+
+    .solar-page .sidebar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0
+    }
+
+    .solar-page .sidebar li {
+      padding: 18px 30px;
+      cursor: pointer;
+      border-bottom: 1px solid #e2e8f0;
+      font-weight: 600;
+      transition: .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .solar-page .sidebar li:hover,
+    .solar-page .sidebar li.active {
+      background: rgba(255, 183, 77, .08);
+      color: #FFB74D;
+      padding-left: 40px;
+    }
+
+    .solar-page .sidebar li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 4px;
+      background: #FFB74D;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+
+    .solar-page .sidebar li.active::before {
+      transform: translateX(0);
+    }
+
+    /* ================= CONTENT ================= */
+    .solar-page .content {
+      flex: 1;
+      padding: 50px
+    }
+
+    .solar-page .badge {
+      display: inline-block;
+      padding: 8px 20px;
+      background: linear-gradient(135deg, #FFB74D, #4FC3F7);
+      color: #fff;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      animation: badgePulse 2s infinite;
+    }
+
+    @keyframes badgePulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(255, 183, 77, 0.4);
+      }
+
+      70% {
+        box-shadow: 0 0 0 10px rgba(255, 183, 77, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 183, 77, 0);
+      }
+    }
+
+    .solar-page .content h1 {
+      font-size: 40px;
+      margin: 20px 0;
+      background: linear-gradient(135deg, #FFB74D, #4FC3F7);
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: titleSlide 0.7s ease-out;
+    }
+
+    @keyframes titleSlide {
+      0% {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* IMAGE WITH ANIMATION */
+    .solar-page .content img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin: 20px 0;
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+      animation: imageReveal 1s ease-out forwards;
+      animation-delay: 0.2s;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s ease;
+    }
+
+    @keyframes imageReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .solar-page .content img:hover {
+      transform: scale(1.01);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ===== IMAGE BELOW LONG INFO ===== */
+    .solar-page .image-long-info {
+      margin: 10px 0 30px
+    }
+
+    .solar-page .image-long-info p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #475569;
+      margin-bottom: 16px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: textReveal 0.8s ease-out forwards;
+    }
+
+    .solar-page .image-long-info p:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    .solar-page .image-long-info p:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    @keyframes textReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ================= FEATURES ================= */
+    .solar-page .features li {
+      list-style: none;
+      margin: 12px 0;
+      padding-left: 30px;
+      position: relative;
+      opacity: 0;
+      transform: translateX(-20px);
+      animation: featureSlide 0.5s ease-out forwards;
+    }
+
+    .solar-page .features li:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    .solar-page .features li:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .solar-page .features li:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    .solar-page .features li:nth-child(4) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes featureSlide {
+      0% {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .solar-page .features li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFB74D, #4FC3F7);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: checkPop 0.3s ease-out;
+      animation-delay: 0.5s;
+      opacity: 0;
+      animation-fill-mode: forwards;
+    }
+
+    @keyframes checkPop {
+      0% {
+        opacity: 0;
+        transform: scale(0);
+      }
+
+      80% {
+        transform: scale(1.1);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* ================= DETAILS ================= */
+    .solar-page .details {
+      margin-top: 30px;
+      padding: 25px;
+      background: rgba(255, 183, 77, .06);
+      border-left: 5px solid #FFB74D;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: detailsAppear 0.6s ease-out forwards;
+      animation-delay: 0.3s;
+    }
+
+    @keyframes detailsAppear {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media(max-width:1000px) {
+      .solar-page .service-container {
+        flex-direction: column;
+        margin: 30px
+      }
+
+      .solar-page .sidebar {
+        width: 100%
+      }
+
+      .solar-page .content img {
+        height: 260px
+      }
+    }
+  </style>
+
+  <div class="solar-page">
+
+    <!-- BACKGROUND -->
+    <div class="background">
+      <div class="shape"></div>
+      <div class="shape"></div>
+      <div class="shape"></div>
+      <div class="shape"></div>
+      <div class="shape"></div>
+    </div>
+
+    <div class="service-container">
+
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <ul>
+          <li class="active" data="rooftop">
+            <%= service[0].title %>
+          </li>
+          <li data="ground">
+            <%= service[1].title %>
+          </li>
+          <li data="maintenance">
+            <%= service[2].title %>
+          </li>
+        </ul>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="content">
+        <span class="badge" id="badge"></span>
+        <h1 id="title"></h1>
+
+        <img id="image" alt="Solar Service">
+
+        <!-- LONG INFORMATION (KEPT) -->
+        <div class="image-long-info">
+          <p>
+            <%- service[0].description %>
+          </p>
+        </div>
+
+        <h2 id="subtitle"></h2>
+        <p id="desc"></p>
+
+        <div id="features"></div>
+        <div class="details" id="details"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      rooftop: {
+        title: "<%- service[0].title %>",
+        badge: "<%- service[0].service_badge %>",
+        image: "uploads/<%- service[0].image %>",
+        details: "<%- service[0].highlight_line %>"
+      },
+      ground: {
+        title: "<%- service[1].title %>",
+        badge: "<%- service[1].service_badge %>",
+        image: "uploads/<%- service[1].image %>",
+        details: "  <%- service[1].highlight_line %>",
+      },
+      maintenance: {
+        title: "<%- service[2].title %>",
+        badge: "<%- service[2].service_badge %>",
+        image: "uploads/<%- service[2].image %>",
+        details: "<%- service[2].highlight_line %>",
+      }
+    };
+
+    const $ = id => document.getElementById(id);
+    const items = document.querySelectorAll(".sidebar li");
+
+    function load(key) {
+      const s = data[key];
+      $("title").innerText = s.title;
+      $("badge").innerText = s.badge;
+      $("image").src = s.image;
+      $("details").innerHTML = `<p>${s.details}</p>`;
+
+      items.forEach(i => i.classList.toggle("active", i.getAttribute("data") === key));
+
+      // Reset animations for new content
+      resetAnimations();
+    }
+
+    function resetAnimations() {
+      const elements = [
+        $("title"),
+        $("image"),
+        ...document.querySelectorAll(".image-long-info p"),
+        ...document.querySelectorAll(".features li"),
+        $("details")
+      ];
+
+      elements.forEach(el => {
+        if (el) {
+          el.style.animation = 'none';
+          el.offsetHeight; // Trigger reflow
+          el.style.animation = null;
+        }
+      });
+
+      // Re-apply specific animations
+      setTimeout(() => {
+        if ($("title")) {
+          $("title").style.animation = "titleSlide 0.7s ease-out";
+        }
+        if ($("image")) {
+          $("image").style.animation = "imageReveal 1s ease-out forwards";
+          $("image").style.animationDelay = "0.2s";
+        }
+        if ($("details")) {
+          $("details").style.animation = "detailsAppear 0.6s ease-out forwards";
+          $("details").style.animationDelay = "0.3s";
+        }
+
+        // Animate features
+        document.querySelectorAll(".features li").forEach((li, index) => {
+          li.style.animation = `featureSlide 0.5s ease-out forwards`;
+          li.style.animationDelay = `${0.1 + (index * 0.1)}s`;
+        });
+
+        // Animate paragraphs
+        document.querySelectorAll(".image-long-info p").forEach((p, index) => {
+          p.style.animation = "textReveal 0.8s ease-out forwards";
+          p.style.animationDelay = `${0.1 + (index * 0.1)}s`;
+        });
+      }, 10);
+    }
+
+    items.forEach(i => i.onclick = () => load(i.getAttribute("data")));
+    load("rooftop");
+  </script>
+
+  <%- include("footer") %>

@@ -1,0 +1,526 @@
+<%- include('navbar') %>
+    <style>
+        /* Project Admin — page-specific only */
+        .project-admin {
+            padding: 0;
+            margin-top: 0;
+        }
+    </style>
+
+
+
+    <div class="container project-admin pb-4">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <i class="fas fa-project-diagram"></i>
+            Project › Manage Project Page Content
+        </div>
+
+        <!-- ============================= -->
+        <!-- FORM 1: Service Hero Banner -->
+        <!-- ============================= -->
+        <form action="/admin/update_project_hero_banner" method="POST" enctype="multipart/form-data">
+
+            <div class="admin-page-card mt-4">
+                <div class="admin-section-title">Project Hero Banner</div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="admin-form-label">Title</label>
+                        <input type="text" name="title"
+                            value="<%= projectHeroBanner && projectHeroBanner.title ? projectHeroBanner.title : '' %>"
+                            class="form-control" placeholder="Enter banner title..." required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="admin-form-label">Subtitle</label>
+                        <input type="text" name="subtitle"
+                            value="<%= projectHeroBanner && projectHeroBanner.subtitle ? projectHeroBanner.subtitle : '' %>"
+                            class="form-control" placeholder="Enter banner subtitle..." required>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="admin-form-label">Banner Image</label>
+
+                        <div class="admin-image-preview-box mb-3">
+                            <% if(projectHeroBanner && projectHeroBanner.image){ %>
+                                <img id="heroBannerImagePreview" src="/uploads/<%= projectHeroBanner.image %>"
+                                    alt="Project Hero Banner">
+                                <% } else { %>
+                                    <img id="heroBannerImagePreview"
+                                        src="https://via.placeholder.com/320x180?text=Project+Hero+Banner"
+                                        alt="Preview">
+                                    <% } %>
+                        </div>
+
+                        <input type="file" name="image" class="form-control"
+                            onchange="previewFile(this, 'heroBannerImagePreview')">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button for Project Hero Banner -->
+            <div class="text-center mb-3 mt-2">
+                <button type="submit" class="btn admin-btn-save">
+                    <i class="fa fa-save me-2"></i> Update Project Hero Banner
+                </button>
+            </div>
+
+        </form>
+
+
+
+
+
+        <!-- Form Separator -->
+        <div class="form-separator"></div>
+
+
+
+
+        <!-- ============================= -->
+        <!-- FORM 2: Project -->
+        <!-- ============================= -->
+        <form action="/admin/save_project" method="POST" enctype="multipart/form-data">
+
+            <div class="admin-page-card">
+                <div class="admin-section-title">Add New Project</div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="admin-form-label">Project Type</label>
+                        <select name="project_type" class="form-control" required>
+                            <option value="">Select Project Type</option>
+                            <option value="residential">Residential</option>
+                            <option value="commercial">Commercial</option>
+                            <option value="industrial">Industrial</option>
+                            <option value="government">Government</option>
+                            <option value="educational">Educational</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="power plant">Power Plant</option>
+                            <option value="agricultural">Agricultural</option>
+                            <option value="government">Government</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="admin-form-label">Title</label>
+                        <input type="text" name="title" class="form-control" placeholder="Enter project title..."
+                            required>
+                    </div>
+
+
+
+                    <div class="col-md-6">
+                        <label class="admin-form-label">Location</label>
+                        <input type="text" name="location" class="form-control" placeholder="Enter project location..."
+                            required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="admin-form-label">Image Type</label>
+                        <select name="image_type" class="form-control" required>
+                            <option value="">Select Image Type</option>
+                            <option value="solar">Solar</option>
+                            <option value="meter">Meter</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="admin-form-label">Project Image</label>
+
+                        <div class="admin-image-preview-box mb-3">
+                            <img id="projectImagePreview" src="https://via.placeholder.com/320x180?text=Project+Image"
+                                alt="Preview">
+                        </div>
+
+                        <input type="file" name="image" class="form-control" required
+                            onchange="previewFile(this, 'projectImagePreview')">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button for Project -->
+            <div class="text-center mb-3 mt-2">
+                <button type="submit" class="btn admin-btn-save">
+                    <i class="fa fa-plus me-2"></i> Add Project
+                </button>
+            </div>
+
+        </form>
+
+
+
+        <!-- Form Separator -->
+        <div class="form-separator"></div>
+
+
+
+
+
+        <!-- ============================= -->
+        <!-- Project List Section -->
+        <!-- ============================= -->
+        <div class="admin-page-card">
+            <div class="admin-section-title">
+                <i class="fas fa-list me-2"></i>All Projects
+            </div>
+
+            <% if(projects && projects.length> 0) { %>
+
+                <!-- Search & Filter Bar -->
+                <div class="row g-2 mb-3 align-items-center">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-search"></i></span>
+                            <input type="text" id="projectSearchInput" class="form-control"
+                                placeholder="Search by title or location...">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <select id="projectTypeFilter" class="form-control">
+                            <option value="">All Types</option>
+                            <option value="residential">Residential</option>
+                            <option value="commercial">Commercial</option>
+                            <option value="industrial">Industrial</option>
+                            <option value="government">Government</option>
+                            <option value="educational">Educational</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="power plant">Power Plant</option>
+                            <option value="agricultural">Agricultural</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <span id="projectCount" class="badge bg-secondary fs-6">0 Projects</span>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle" id="projectTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Image</th>
+                                <th>Type</th>
+                                <th>Title</th>
+                                <th>Location</th>
+                                <th>Image Type</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projectTableBody">
+                            <% projects.forEach(function(project, index) { %>
+                                <tr class="project-row"
+                                    data-type="<%= project.project_type ? project.project_type.toLowerCase() : '' %>"
+                                    data-title="<%= project.title ? project.title.toLowerCase() : '' %>"
+                                    data-location="<%= project.location ? project.location.toLowerCase() : '' %>">
+                                    <td class="row-num">
+                                        <%= index + 1 %>
+                                    </td>
+                                    <td>
+                                        <% if (project.image) { %>
+                                            <img src="/uploads/<%= project.image %>" alt="<%= project.title %>"
+                                                style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                                            <% } else { %>
+                                                <div
+                                                    style="width:60px;height:60px;background:#f0f0f0;border-radius:8px;display:flex;align-items:center;justify-content:center;">
+                                                    <i class="fas fa-image text-muted"></i>
+                                                </div>
+                                                <% } %>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-primary">
+                                            <%= project.project_type %>
+                                        </span>
+                                    </td>
+                                    <td><strong>
+                                            <%= project.title %>
+                                        </strong></td>
+                                    <td>
+                                        <%= project.location %>
+                                    </td>
+                                    <td><span class="badge bg-info">
+                                            <%= project.image_type %>
+                                        </span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-warning me-1 edit-project-btn"
+                                            data-id="<%= project.project_id %>" data-type="<%= project.project_type %>"
+                                            data-title="<%= project.title %>" data-location="<%= project.location %>"
+                                            data-imagetype="<%= project.image_type %>"
+                                            data-image="<%= project.image %>">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <a href="/admin/delete_project/<%= project.project_id %>"
+                                            class="btn btn-sm btn-danger"
+                                            onclick="return confirm('Are you sure you want to delete this project?')">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- No results message -->
+                <div id="noResultsMsg" class="alert alert-warning d-none">
+                    <i class="fas fa-exclamation-circle me-2"></i>No projects match your search.
+                </div>
+
+                <!-- Pagination Controls -->
+                <div class="d-flex justify-content-between align-items-center mt-3" id="paginationWrapper">
+                    <div id="paginationInfo" class="text-muted small"></div>
+                    <nav>
+                        <ul class="pagination pagination-sm mb-0" id="paginationControls"></ul>
+                    </nav>
+                </div>
+
+                <% } else { %>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>No projects found. Add your first project using the form
+                        above.
+                    </div>
+                    <% } %>
+        </div>
+
+    </div>
+
+    <!-- Edit Project Modal -->
+    <div class="modal fade" id="editProjectModal" tabindex="-1">
+        <div class="modal-dialog modal-lg ">
+            <div class="modal-content p-5">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Project</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form action="/admin/update_project" method="POST" enctype="multipart/form-data">
+                    <div class="modal-body">
+                        <input type="hidden" name="project_id" id="edit_project_id" value="">
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Project Type</label>
+                                <select name="project_type" id="edit_project_type" class="form-control" required>
+                                    <option value="">Select Project Type</option>
+                                    <option value="residential">Residential</option>
+                                    <option value="commercial">Commercial</option>
+                                    <option value="industrial">Industrial</option>
+                                    <option value="government">Government</option>
+                                    <option value="educational">Educational</option>
+                                    <option value="healthcare">Healthcare</option>
+                                    <option value="power plant">Power Plant</option>
+                                    <option value="agricultural">Agricultural</option>
+                                    <option value="government">Government</option>
+                                    <option value="other">Other</option>
+
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Title</label>
+                                <input type="text" name="title" id="edit_title" class="form-control" required
+                                    value="<%= projects[0].title %>">
+                            </div>
+
+
+
+                            <div class="col-md-6">
+                                <label class="form-label">Location</label>
+                                <input type="text" name="location" id="edit_location" class="form-control" required
+                                    value="<%= projects[0].location %>">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Image Type</label>
+                                <select name="image_type" id="edit_image_type" class="form-control" required>
+                                    <option value="">Select Image Type</option>
+                                    <option value="solar" <%=projects[0].image_type==='solar' ? 'selected' : '' %>>Solar
+                                    </option>
+                                    <option value="meter" <%=projects[0].image_type==='meter' ? 'selected' : '' %>>Meter
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label class="form-label">Current Image</label>
+                                <div class="mb-2">
+                                    <img id="edit_current_image" src="<%= projects[0].image %>" alt="Current Image"
+                                        style="max-width: 200px; max-height: 150px; border-radius: 8px; display: none;">
+                                </div>
+                                <label class="form-label">Change Image (Optional)</label>
+                                <input type="file" name="image" class="form-control"
+                                    onchange="previewFile(this, 'edit_current_image')">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Update Project
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function previewFile(input, previewId) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById(previewId).src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            /* ---- Edit Modal ---- */
+            document.querySelectorAll('.edit-project-btn').forEach(button => {
+                button.addEventListener('click', function () {
+                    const id = this.dataset.id;
+                    const projectType = this.dataset.type;
+                    const title = this.dataset.title;
+                    const location = this.dataset.location;
+                    const imageType = this.dataset.imagetype;
+                    const image = this.dataset.image;
+
+                    document.getElementById('edit_project_id').value = id;
+                    document.getElementById('edit_project_type').value = projectType;
+                    document.getElementById('edit_title').value = title;
+                    document.getElementById('edit_location').value = location;
+                    document.getElementById('edit_image_type').value = imageType;
+
+                    const imgElement = document.getElementById('edit_current_image');
+                    if (image && image !== 'null' && image !== '') {
+                        imgElement.src = '/uploads/' + image;
+                        imgElement.style.display = 'block';
+                    } else {
+                        imgElement.style.display = 'none';
+                    }
+
+                    new bootstrap.Modal(document.getElementById('editProjectModal')).show();
+                });
+            });
+
+            /* ---- Search & Pagination ---- */
+            const ROWS_PER_PAGE = 10;
+            let currentPage = 1;
+
+            const searchInput = document.getElementById('projectSearchInput');
+            const typeFilter = document.getElementById('projectTypeFilter');
+            const countBadge = document.getElementById('projectCount');
+            const noResultsMsg = document.getElementById('noResultsMsg');
+            const paginationWrapper = document.getElementById('paginationWrapper');
+
+            if (!searchInput) return; // no projects on page
+
+            function getFilteredRows() {
+                const term = (searchInput.value || '').toLowerCase().trim();
+                const type = (typeFilter.value || '').toLowerCase();
+                return Array.from(document.querySelectorAll('#projectTableBody .project-row'))
+                    .filter(row => {
+                        const matchType = !type || row.dataset.type === type;
+                        const matchTerm = !term ||
+                            row.dataset.title.includes(term) ||
+                            row.dataset.location.includes(term) ||
+                            row.dataset.type.includes(term);
+                        return matchType && matchTerm;
+                    });
+            }
+
+            function renderPage() {
+                const filtered = getFilteredRows();
+                const total = filtered.length;
+                const totalPages = Math.max(1, Math.ceil(total / ROWS_PER_PAGE));
+                if (currentPage > totalPages) currentPage = totalPages;
+
+                // Show / hide all rows
+                document.querySelectorAll('#projectTableBody .project-row').forEach(r => r.style.display = 'none');
+                const start = (currentPage - 1) * ROWS_PER_PAGE;
+                const pageRows = filtered.slice(start, start + ROWS_PER_PAGE);
+                pageRows.forEach((row, i) => {
+                    row.style.display = '';
+                    row.querySelector('.row-num').textContent = start + i + 1;
+                });
+
+                // Count badge
+                countBadge.textContent = total + ' Project' + (total !== 1 ? 's' : '');
+
+                // No results
+                if (total === 0) {
+                    noResultsMsg.classList.remove('d-none');
+                    paginationWrapper.classList.add('d-none');
+                } else {
+                    noResultsMsg.classList.add('d-none');
+                    paginationWrapper.classList.remove('d-none');
+                }
+
+                // Info text
+                const infoEl = document.getElementById('paginationInfo');
+                if (total > 0) {
+                    infoEl.textContent = `Showing ${start + 1}–${Math.min(start + ROWS_PER_PAGE, total)} of ${total}`;
+                } else {
+                    infoEl.textContent = '';
+                }
+
+                // Pagination buttons
+                buildPagination(totalPages);
+            }
+
+            function buildPagination(totalPages) {
+                const ul = document.getElementById('paginationControls');
+                ul.innerHTML = '';
+
+                const prevLi = document.createElement('li');
+                prevLi.className = 'page-item' + (currentPage === 1 ? ' disabled' : '');
+                prevLi.innerHTML = `<a class="page-link" href="#">&#8249;</a>`;
+                prevLi.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    if (currentPage > 1) { currentPage--; renderPage(); }
+                });
+                ul.appendChild(prevLi);
+
+                // Show at most 5 page buttons
+                let startPage = Math.max(1, currentPage - 2);
+                let endPage = Math.min(totalPages, startPage + 4);
+                if (endPage - startPage < 4) startPage = Math.max(1, endPage - 4);
+
+                for (let p = startPage; p <= endPage; p++) {
+                    const li = document.createElement('li');
+                    li.className = 'page-item' + (p === currentPage ? ' active' : '');
+                    li.innerHTML = `<a class="page-link" href="#">${p}</a>`;
+                    li.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        currentPage = p;
+                        renderPage();
+                    });
+                    ul.appendChild(li);
+                }
+
+                const nextLi = document.createElement('li');
+                nextLi.className = 'page-item' + (currentPage === totalPages ? ' disabled' : '');
+                nextLi.innerHTML = `<a class="page-link" href="#">&#8250;</a>`;
+                nextLi.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    if (currentPage < totalPages) { currentPage++; renderPage(); }
+                });
+                ul.appendChild(nextLi);
+            }
+
+            // Wire up search & filter inputs
+            searchInput.addEventListener('input', function () { currentPage = 1; renderPage(); });
+            typeFilter.addEventListener('change', function () { currentPage = 1; renderPage(); });
+
+            // Initial render
+            renderPage();
+        });
+    </script>
+
+    <%- include('footer') %>

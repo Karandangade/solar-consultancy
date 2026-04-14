@@ -1,0 +1,461 @@
+<%-include("navbar")%>
+    <!-- fonts & icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Parent-scoped variables + base */
+        .solar-page {
+            --primary: #FFB74D;
+            --primary-dark: #F57C00;
+            --secondary: #1A3A5F;
+            --accent: #4FC3F7;
+            --dark: #0A1929;
+            --light: #F8F9FA;
+            --gray: #6C757D;
+            --success: #4CAF50;
+            --shadow: 0 10px 30px rgba(10, 25, 41, 0.06);
+            --radius: 12px;
+            font-family: 'Poppins', 'Inter', 'Segoe UI', sans-serif;
+            scroll-behavior: smooth;
+            /* as requested */
+            color: var(--dark);
+        }
+
+        /* Layout helper */
+        .solar-page .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 18px;
+        }
+
+        /* Header (sticky, compact) */
+        .solar-page header {
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1100;
+            box-shadow: var(--shadow);
+        }
+
+        .solar-page .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+        }
+
+        .solar-page .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: var(--secondary);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .solar-page .logo i {
+            color: var(--primary);
+            font-size: 1.6rem;
+        }
+
+        .solar-page nav ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        .solar-page nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: .95rem;
+        }
+
+        .solar-page nav a.active,
+        .solar-page nav a:hover {
+            color: var(--secondary);
+        }
+
+        .solar-page .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: 0;
+            font-size: 1.2rem;
+            color: var(--secondary);
+            cursor: pointer;
+        }
+
+        /* HERO (compact) */
+        .solar-page .hero {
+            background:
+                linear-gradient(180deg, rgba(10, 25, 41, 0.65), rgba(26, 58, 95, 0.55)),
+                url('/uploads/<%=hero[0].about_image%>') center/cover no-repeat;
+            color: var(--light);
+            text-align: center;
+            padding: 64px 0;
+        }
+
+        .solar-page .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 2.4rem);
+            margin: 0 0 12px;
+            font-weight: 800;
+            letter-spacing: -.02em;
+        }
+
+        .solar-page .hero p {
+            margin: 0 auto 16px;
+            max-width: 760px;
+            color: rgba(248, 249, 250, 0.92);
+            font-size: .98rem;
+        }
+
+        .solar-page .hero .btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--dark);
+            padding: .6rem 1.15rem;
+            border-radius: 10px;
+            border: 0;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            gap: .6rem;
+            align-items: center;
+        }
+
+        /* Sections */
+        .solar-page section {
+            padding: 48px 0;
+        }
+
+        .solar-page .section-title {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .solar-page .section-title h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin-top: 100px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .solar-page .section-title h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -8px;
+            width: 64px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* About / two-column */
+        .solar-page .about-row {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .solar-page .about-content {
+            flex: 1 1 420px;
+        }
+
+        .solar-page .about-visual {
+            flex: 1 1 360px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .solar-page .about-visual img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform .45s ease;
+        }
+
+        .solar-page .about-visual img:hover {
+            transform: scale(1.03);
+        }
+
+        .solar-page .about-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--secondary);
+            margin: 0 0 12px;
+            font-size: 1.1rem;
+        }
+
+        .solar-page .about-content p {
+            color: var(--gray);
+            margin: 0 0 10px;
+            font-size: .95rem;
+            line-height: 1.45;
+        }
+
+        /* Features grid (3 -> 1) */
+        .solar-page .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 14px;
+        }
+
+        .solar-page .feature {
+            background: #fff;
+            padding: 14px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform .2s ease;
+        }
+
+        .solar-page .feature:hover {
+            transform: translateY(-6px);
+        }
+
+        .solar-page .feature i {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .solar-page .feature h4 {
+            margin: 8px 0 6px;
+            color: var(--secondary);
+            font-size: .98rem;
+        }
+
+        .solar-page .feature p {
+            color: var(--gray);
+            font-size: .9rem;
+            margin: 0;
+        }
+
+        /* Values cards */
+        .solar-page .values-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .solar-page .value-card {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--secondary);
+            box-shadow: var(--shadow);
+        }
+
+
+        /* CTA simplified */
+        .solar-page .cta {
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            padding: 28px;
+            margin-top: 100px;
+            border-radius: 12px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .solar-page .cta h3 {
+            margin: 0 0 8px;
+            font-size: 1.2rem;
+        }
+
+        .solar-page .cta p {
+            margin: 0 0 12px;
+            opacity: .95;
+        }
+
+
+        /* Responsive rules */
+        @media (max-width: 992px) {
+            .solar-page .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .solar-page .values-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .solar-page .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 680px) {
+            .solar-page nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #fff;
+                flex-direction: column;
+                padding: 12px;
+                box-shadow: var(--shadow);
+            }
+
+            .solar-page .mobile-menu-btn {
+                display: block;
+            }
+
+            .solar-page .about-row {
+                flex-direction: column-reverse;
+            }
+
+            .solar-page .features,
+            .solar-page .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    </head>
+
+    <body>
+
+        <div class="solar-page"><!-- parent wrapper -->
+
+
+
+            <!-- Hero -->
+            <section id="home" class="hero" data-aos="fade-up" data-aos-duration="900"
+                data-aos-anchor-placement="top-center">
+                <div class="container">
+                    <h1 data-aos="fade-right" data-aos-duration="1000" data-aos-delay="80"><%-hero[0].title%>
+                    </h1>
+                    <p data-aos="fade-left" data-aos-duration="900" data-aos-delay="160"><%-hero[0].description%></p>
+                    <div data-aos="zoom-in" data-aos-duration="800" data-aos-delay="260">
+                        <a class="btn" href="#our-story"><i class="fas fa-play-circle"></i> Our Story</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Our Story (two-column) -->
+            <section id="our-story" class="container" data-aos="fade-up" data-aos-duration="800">
+                <h2 class="section-title mt-5">Our Story</h2>
+
+                <div class="about-row">
+                    <div class="about-content" data-aos="fade-right" data-aos-duration="800" data-aos-delay="120">
+                        <h3>
+                            <%=story[0].title%>
+                        </h3>
+                        <p><%-story[0].description%></p>
+
+
+                        <div class="features" aria-hidden="false">
+                            <div class="feature" data-aos="flip-left" data-aos-duration="700"><i
+                                    class="fas fa-solar-panel"></i>
+                                <h4>High Efficiency</h4>
+                            </div>
+                            <div class="feature" data-aos="flip-up" data-aos-duration="700" data-aos-delay="80"><i
+                                    class="fas fa-award"></i>
+                                <p>ISO & BIS certified.</p>
+                            </div>
+                            <div class="feature" data-aos="flip-right" data-aos-duration="700" data-aos-delay="160"><i
+                                    class="fas fa-headset"></i>
+                                <h4>Support</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-visual" data-aos="zoom-in" data-aos-duration="900" data-aos-delay="220">
+                        <img src="/uploads/<%=story[0].about_image%>" alt="Solar installation team">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mission & Values -->
+            <section class="container" data-aos="fade-up" data-aos-duration="800">
+                <h2 class="section-title mt-5 p-2">Mission & Values</h2>
+                <!-- <div class="section-title"><h2>Mission & Values</h2></div> -->
+                <div class="about-row">
+                    <div class="about-content" data-aos="fade-left" data-aos-duration="700">
+                        <h3>
+                            <%-mission[0].title%>
+                        </h3>
+                        <p>
+                            <%-mission[0].description%>
+                        </p>
+
+                        <div class="values-row">
+                            <div class="value-card" data-aos="fade-up" data-aos-delay="60">Integrity</div>
+                            <div class="value-card" data-aos="fade-up" data-aos-delay="120">Innovation</div>
+                            <div class="value-card" data-aos="fade-up" data-aos-delay="180">Customer First</div>
+                            <div class="value-card" data-aos="fade-up" data-aos-delay="240">Sustainability</div>
+                        </div>
+                    </div>
+
+                    <div class="about-visual" data-aos="slide-left" data-aos-duration="900" data-aos-delay="120">
+                        <img src="uploads/<%=mission[0].about_image%>" alt="Solar panels array">
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section class="container" data-aos="zoom-in" data-aos-duration="900">
+                <div class="cta">
+                    <h3>Ready to harness the power of the sun?</h3>
+                    <p>Join thousands of customers who switched to clean, reliable solar energy.</p>
+                    <a class="btn" href="/contact"><i class="fas fa-calendar-day"></i> Get Free Consultation</a>
+                </div>
+            </section>
+
+
+        </div>
+
+        <!-- AOS & minimal JS -->
+        <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+        <script>
+            // init AOS: global settings; many elements above use different data-aos types/delays
+            AOS.init({
+                duration: 700,
+                easing: 'ease-out-cubic',
+                once: true,
+                mirror: false,
+                offset: 120
+            });
+
+            // Mobile menu toggle
+            (function () {
+                const btn = document.getElementById('mobileBtn');
+                const nav = document.getElementById('navList');
+                if (!btn || !nav) return;
+                btn.addEventListener('click', () => {
+                    nav.classList.toggle('show');
+                    btn.innerHTML = nav.classList.contains('show') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+                });
+                // collapse on link click
+                nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+                    nav.classList.remove('show');
+                    btn.innerHTML = '<i class="fas fa-bars"></i>';
+                }));
+            })();
+
+            // set current year
+            document.getElementById('year').textContent = new Date().getFullYear();
+        </script>
+
+
+        <%-include("footer")%>

@@ -1,0 +1,312 @@
+<%- include('navbar') %>
+
+    <style>
+        /* Service Admin — page-specific only */
+        .service-admin {
+            padding: 0;
+            margin-top: 0;
+        }
+
+        /* Service Type List badges */
+        .service-type-badge {
+            display: inline-block;
+            background: #ede9fb;
+            color: #6f42c1;
+            border-radius: 20px;
+            padding: 3px 12px;
+            font-size: 12px;
+            font-weight: 500;
+            margin: 3px 2px;
+        }
+
+        /* View Detail Modal */
+        .view-detail-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #6f42c1;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .view-detail-box {
+            background: #f8f7ff;
+            border: 1px solid #e8e3f8;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Tag hint */
+        .tag-hint {
+            font-size: 12px;
+            color: #888;
+            margin-top: 4px;
+        }
+    </style>
+
+
+
+    <div class="container service-admin pb-4">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <i class="fas fa-concierge-bell"></i>
+            Services › Manage Services Content
+        </div>
+
+
+        <!-- ============================= -->
+        <!-- FORM: Add New Service         -->
+        <!-- ============================= -->
+        <form action="/admin/save_service" method="POST" enctype="multipart/form-data">
+
+            <div class="admin-page-card mt-4">
+                <div class="admin-section-title">Add New Service</div>
+
+                <div class="row g-4">
+
+                    <!-- Service Badge -->
+                    <div class="col-md-6">
+                        <label class="admin-form-label">Service Badge</label>
+                        <input type="text" name="service_badge" class="form-control"
+                            placeholder="e.g. Most Popular, New, Best Value..." required>
+                    </div>
+
+                    <!-- Title -->
+                    <div class="col-md-6">
+                        <label class="admin-form-label">Service Title</label>
+                        <input type="text" name="title" class="form-control" placeholder="Enter service title..."
+                            required>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="col-md-12">
+                        <label class="admin-form-label">Description</label>
+                        <textarea name="description" rows="4" class="form-control editor"
+                            placeholder="Enter service description..."></textarea>
+                    </div>
+
+                    <!-- Service Highlight Section Line -->
+                    <div class="col-md-12">
+                        <label class="admin-form-label">Service Highlight Line</label>
+                        <input type="text" name="highlight_line" class="form-control"
+                            placeholder="e.g.which line you want to highlight">
+                        <div class="tag-hint">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Enter service types separated by commas ()
+                        </div>
+                    </div>
+
+                    <!-- Service Image -->
+                    <div class="col-md-12">
+                        <label class="admin-form-label">Service Image</label>
+                        <div class="admin-image-preview-box mb-3">
+                            <img id="serviceImagePreview" src="https://via.placeholder.com/320x180?text=Service+Image"
+                                alt="Preview">
+                        </div>
+                        <input type="file" name="image" class="form-control"
+                            onchange="previewFile(this, 'serviceImagePreview')" required>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center mb-3 mt-2">
+                <button type="submit" class="btn admin-btn-save">
+                    <i class="fa fa-plus me-2"></i> Add Service
+                </button>
+            </div>
+
+        </form>
+
+
+
+        <!-- Form Separator -->
+        <div class="form-separator"></div>
+
+
+
+        <!-- ============================= -->
+        <!-- Services List Section         -->
+        <!-- ============================= -->
+        <div class="admin-page-card">
+            <div class="admin-section-title">
+                <i class="fas fa-list me-2"></i>All Services
+            </div>
+
+            <% if(services && services.length> 0) { %>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Image</th>
+                                <th>Badge</th>
+                                <th>Title</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% services.map((service, index)=> { %>
+                                <tr>
+                                    <td>
+                                        <%= index + 1 %>
+                                    </td>
+
+                                    <!-- Image -->
+                                    <td>
+                                        <% if(service.image) { %>
+                                            <img src="/uploads/<%= service.image %>" alt="<%= service.title %>"
+                                                style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                                            <% } else { %>
+                                                <div
+                                                    style="width:60px;height:60px;background:#f0f0f0;border-radius:8px;display:flex;align-items:center;justify-content:center;">
+                                                    <i class="fas fa-image text-muted"></i>
+                                                </div>
+                                                <% } %>
+                                    </td>
+
+                                    <!-- Badge -->
+                                    <td>
+                                        <span class="badge bg-warning text-dark">
+                                            <%= service.service_badge %>
+                                        </span>
+                                    </td>
+
+                                    <!-- Title -->
+                                    <td><strong>
+                                            <%= service.title %>
+                                        </strong></td>
+
+                                    <!-- Description — eye icon to view full -->
+                                    <td class="ms-4">
+                                        <button class="btn btn-sm btn-outline-info view-detail-btn"
+                                            title="View Description"
+                                            data-view-title="<%= service.title %> — Description"
+                                            data-view-desc="<%= encodeURIComponent(service.description) %>"
+                                            data-view-types="<%= encodeURIComponent(service.highlight_line) %>">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+
+                                    <!-- Service Types — show as pills -->
+
+
+                                    <!-- Actions -->
+                                    <td>
+                                        <a href="/admin/edit_service/<%= service.service_id %>"
+                                            class="btn btn-sm btn-warning me-1">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a href="/admin/delete_service/<%= service.service_id %>"
+                                            class="btn btn-sm btn-danger"
+                                            onclick="return confirm('Are you sure you want to delete this service?')">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+                <% } else { %>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>No services found. Add your first service using the form
+                        above.
+                    </div>
+                    <% } %>
+        </div>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- View Detail Modal (Eye Icon)  -->
+    <!-- ============================= -->
+    <div class="modal fade" id="viewDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content p-2">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="viewDetailTitle">
+                        <i class="fas fa-eye me-2 text-info"></i>Service Details
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body pt-2">
+                    <div class="mb-4">
+                        <div class="view-detail-label">
+                            <i class="fas fa-align-left me-1"></i> Description
+                        </div>
+                        <div class="view-detail-box" id="viewDetailDesc">—</div>
+                    </div>
+                    <div>
+                        <div class="view-detail-label">
+                            <i class="fas fa-tags me-1"></i> Service Highlight Section Line
+                        </div>
+                        <div id="viewDetailTypes" class="view-detail-box pt-1">—</div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script>
+        /* ---- Image Preview ---- */
+        function previewFile(input, previewId) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const img = document.getElementById(previewId);
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            /* ---- Eye / View Detail Button ---- */
+            document.querySelectorAll('.view-detail-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const title = this.dataset.viewTitle;
+                    const desc = decodeURIComponent(this.dataset.viewDesc);
+                    const types = decodeURIComponent(this.dataset.viewTypes);
+
+                    // Set modal title
+                    document.getElementById('viewDetailTitle').innerHTML =
+                        '<i class="fas fa-eye me-2 text-info"></i>' + title;
+
+                    // Set description (render HTML from CKEditor)
+                    document.getElementById('viewDetailDesc').innerHTML = desc || '<em class="text-muted">No description</em>';
+
+                    // Build type badges
+                    const typesContainer = document.getElementById('viewDetailTypes');
+                    if (types && types.trim() !== '') {
+                        typesContainer.innerHTML = types.split(',')
+                            .map(t => `<span>${t.trim()}</span>`)
+                            .join('');
+                    } else {
+                        typesContainer.innerHTML = '<em class="text-muted">No types listed</em>';
+                    }
+
+                    new bootstrap.Modal(document.getElementById('viewDetailModal')).show();
+                });
+            });
+
+        });
+    </script>
+
+    <%- include('footer') %>

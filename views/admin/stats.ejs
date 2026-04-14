@@ -1,0 +1,203 @@
+<%- include('navbar') %>
+
+    <style>
+        /* Stats Admin — page-specific only */
+        .stats-admin {
+            padding: 0;
+            margin-top: 0;
+        }
+
+        /* Stat counter highlight cards */
+        .stat-highlight-card {
+            background: linear-gradient(135deg, #f0ecff, #e8f4ff);
+            border-radius: 12px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(111, 66, 193, 0.12);
+            transition: 0.3s;
+        }
+
+        .stat-highlight-card:hover {
+            box-shadow: 0 6px 20px rgba(111, 66, 193, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .stat-highlight-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #1e90ff, #6f42c1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .stat-highlight-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .stat-highlight-value {
+            font-size: 26px;
+            font-weight: 700;
+            color: #3a0ca3;
+            line-height: 1;
+        }
+    </style>
+
+
+    <div class="container-fluid stats-admin pb-4">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <i class="fas fa-chart-bar"></i> Statistics Management
+        </div>
+
+        <div class="row">
+
+            <!-- ============================= -->
+            <!-- Current Stats Preview         -->
+            <!-- ============================= -->
+            <div class="col-lg-5 mb-4">
+                <div class="admin-page-card h-100">
+                    <div class="admin-section-title">
+                        <i class="fas fa-eye me-2"></i>Current Stats
+                    </div>
+
+                    <div class="stat-highlight-card">
+                        <div class="stat-highlight-icon"><i class="fas fa-project-diagram"></i></div>
+                        <div>
+                            <div class="stat-highlight-label">Projects Completed</div>
+                            <div class="stat-highlight-value">
+                                <%= stats[0].project_completed %>+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-highlight-card">
+                        <div class="stat-highlight-icon"><i class="fas fa-smile"></i></div>
+                        <div>
+                            <div class="stat-highlight-label">Happy Clients</div>
+                            <div class="stat-highlight-value">
+                                <%= stats[0].happy_clients %>+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-highlight-card">
+                        <div class="stat-highlight-icon"><i class="fas fa-calendar-check"></i></div>
+                        <div>
+                            <div class="stat-highlight-label">Years of Experience</div>
+                            <div class="stat-highlight-value">
+                                <%= stats[0].total_years_exp %>+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-highlight-card">
+                        <div class="stat-highlight-icon"><i class="fas fa-bolt"></i></div>
+                        <div>
+                            <div class="stat-highlight-label">Energy Saved (kWh)</div>
+                            <div class="stat-highlight-value">
+                                <%= stats[0].energy_saved %>+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================= -->
+            <!-- Update Stats Form             -->
+            <!-- ============================= -->
+            <div class="col-lg-7 mb-4">
+                <div class="admin-page-card h-100">
+                    <div class="admin-section-title">
+                        <i class="fas fa-edit me-2"></i>Update Statistics
+                    </div>
+
+                    <form action="/admin/update_stat" method="POST">
+
+                        <div class="row g-3">
+
+                            <!-- Projects Completed -->
+                            <div class="col-md-6">
+                                <label class="admin-form-label">
+                                    <i class="fas fa-project-diagram me-1 text-primary"></i>
+                                    Projects Completed
+                                </label>
+                                <div class="input-group">
+                                    <input type="number" name="project_completed" class="form-control"
+                                        value="<%= stats[0].project_completed %>" placeholder="e.g. 250" min="0"
+                                        required>
+                                    <span class="input-group-text">+</span>
+                                </div>
+                            </div>
+
+                            <!-- Happy Clients -->
+                            <div class="col-md-6">
+                                <label class="admin-form-label">
+                                    <i class="fas fa-smile me-1 text-success"></i>
+                                    Happy Clients
+                                </label>
+                                <div class="input-group">
+                                    <input type="number" name="happy_clients" class="form-control"
+                                        value="<%= stats[0].happy_clients %>" placeholder="e.g. 300" min="0" required>
+                                    <span class="input-group-text">+</span>
+                                </div>
+                            </div>
+
+                            <!-- Years of Experience -->
+                            <div class="col-md-6">
+                                <label class="admin-form-label">
+                                    <i class="fas fa-calendar-check me-1 text-warning"></i>
+                                    Years of Experience
+                                </label>
+                                <div class="input-group">
+                                    <input type="number" name="total_years_exp" class="form-control"
+                                        value="<%= stats[0].total_years_exp %>" placeholder="e.g. 10" min="0" required>
+                                    <span class="input-group-text">+</span>
+                                </div>
+                            </div>
+
+                            <!-- Energy Saved -->
+                            <div class="col-md-6">
+                                <label class="admin-form-label">
+                                    <i class="fas fa-bolt me-1 text-danger"></i>
+                                    Energy Saved (kWh)
+                                </label>
+                                <div class="input-group">
+                                    <input type="number" name="energy_saved" class="form-control"
+                                        value="<%= stats[0].energy_saved %>" placeholder="e.g. 5000" min="0" required>
+                                    <span class="input-group-text">+</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="form-separator"></div>
+
+                        <!-- Submit -->
+                        <div class="text-center">
+                            <button type="submit" class="btn admin-btn-save">
+                                <i class="fas fa-save me-2"></i> Update Statistics
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div><!-- /row -->
+    </div><!-- /container -->
+
+    <%- include('footer') %>

@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "crypto": "^1.0.1",
+    "dotenv": "^17.3.1",
+    "ejs": "^4.0.1",
+    "express": "^5.2.1",
+    "express-fileupload": "^1.5.2",
+    "express-session": "^1.18.2",
+    "markdown-pdf": "^11.0.0",
+    "mysql": "^2.18.1",
+    "nodemailer": "^8.0.1",
+    "officegen": "^0.6.5",
+    "pptxgenjs": "^4.0.1"
+  }
+}

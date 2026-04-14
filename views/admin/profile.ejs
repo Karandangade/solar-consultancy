@@ -1,0 +1,434 @@
+<%- include("navbar.ejs") %>
+
+    <style>
+        .profile-admin {
+            padding: 0;
+            margin-top: 0;
+        }
+
+        .profile-admin .page-header {
+            margin: 15px 0;
+        }
+
+        /* Avatar */
+        .profile-avatar-wrap {
+            position: relative;
+            display: inline-block;
+        }
+
+        .profile-avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 18px rgba(111, 66, 193, .25);
+        }
+
+        .avatar-badge {
+            position: absolute;
+            bottom: 6px;
+            right: 6px;
+            width: 22px;
+            height: 22px;
+            background: #28a745;
+            border-radius: 50%;
+            border: 3px solid #fff;
+        }
+
+        /* Cover */
+        .profile-cover {
+            height: 160px;
+            border-radius: 14px 14px 0 0;
+            background: linear-gradient(135deg, #1e90ff 0%, #6f42c1 100%);
+        }
+
+        /* Cards */
+        .profile-card {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .06);
+            margin-bottom: 22px;
+            overflow: hidden;
+        }
+
+        .profile-card .card-body {
+            padding: 24px;
+        }
+
+        .profile-card .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #6f42c1;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 18px;
+        }
+
+        /* Info rows */
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-row .info-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: #ede9fb;
+            color: #6f42c1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .info-row .info-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 2px;
+        }
+
+        .info-row .info-value {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* Form */
+        .profile-admin .form-label {
+            font-weight: 600;
+            color: #444;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .profile-admin .form-control {
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            padding: 9px 13px;
+            transition: .3s;
+        }
+
+        .profile-admin .form-control:focus {
+            border-color: #6f42c1;
+            box-shadow: 0 0 0 .15rem rgba(111, 66, 193, .2);
+        }
+
+        /* Buttons */
+        .btn-profile-save {
+            background: linear-gradient(90deg, #1e90ff, #6f42c1);
+            border: none;
+            border-radius: 8px;
+            padding: 10px 32px;
+            font-weight: 700;
+            color: #fff;
+            transition: .3s;
+        }
+
+        .btn-profile-save:hover {
+            transform: translateY(-2px);
+            opacity: .9;
+            color: #fff;
+        }
+
+        /* OTP Steps */
+        .otp-step {
+            display: none;
+        }
+
+        .otp-step.active {
+            display: block;
+        }
+
+        .otp-step-indicator {
+            display: flex;
+            gap: 0;
+            margin-bottom: 22px;
+        }
+
+        .otp-step-indicator .step-dot {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .otp-step-indicator .step-dot::before {
+            content: '';
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            right: -50%;
+            height: 2px;
+            background: #e0e0e0;
+            z-index: 0;
+        }
+
+        .otp-step-indicator .step-dot:last-child::before {
+            display: none;
+        }
+
+        .otp-step-indicator .dot-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            color: #888;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            transition: .3s;
+        }
+
+        .otp-step-indicator .step-dot.done .dot-circle,
+        .otp-step-indicator .step-dot.active .dot-circle {
+            background: linear-gradient(135deg, #1e90ff, #6f42c1);
+            color: #fff;
+        }
+
+        .otp-step-indicator .step-lbl {
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .otp-step-indicator .step-dot.active .step-lbl,
+        .otp-step-indicator .step-dot.done .step-lbl {
+            color: #6f42c1;
+            font-weight: 600;
+        }
+
+        .otp-input-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 10px 0 18px;
+        }
+
+        .otp-input-group input {
+            width: 50px;
+            height: 54px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+            transition: .3s;
+        }
+
+        .otp-input-group input:focus {
+            border-color: #6f42c1;
+            box-shadow: 0 0 0 .15rem rgba(111, 66, 193, .2);
+        }
+
+        .resend-link {
+            font-size: 13px;
+            color: #6f42c1;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .resend-link:hover {
+            opacity: .8;
+        }
+
+        @media(max-width: 768px) {
+            .profile-cover {
+                height: 120px;
+            }
+
+            .profile-avatar {
+                width: 85px;
+                height: 85px;
+            }
+
+            .otp-input-group input {
+                width: 40px;
+                height: 46px;
+                font-size: 18px;
+            }
+        }
+    </style>
+
+
+    <div class="container profile-admin pb-5">
+
+        <div class="page-header">
+            <i class="fas fa-user-circle"></i>
+            Admin › Profile
+        </div>
+
+        <div class="row g-4">
+
+            <!-- ========== LEFT COLUMN ========== -->
+            <div class="col-lg-4">
+
+                <!-- Profile Card -->
+                <div class="profile-card">
+                    <div class="profile-cover"></div>
+                    <div class="card-body text-center" style="margin-top:-55px;">
+                        <div class="profile-avatar-wrap d-inline-block mb-3">
+                            <img src="/uploads/<%= admin[0].image %>" alt="Admin Avatar" class="profile-avatar"
+                                id="sidebarAvatar">
+                            <span class="avatar-badge"></span>
+                        </div>
+                        <h5 class="fw-bold mb-1" style="color:#222;">
+                            <%= admin[0].firstname %>
+                                <%= admin[0].lastname %>
+                        </h5>
+                        <span class="badge"
+                            style="background:#ede9fb;color:#6f42c1;font-size:12px;padding:5px 14px;border-radius:20px;">
+                            <i class="fas fa-shield-alt me-1"></i> Admin
+                        </span>
+                        <hr class="my-3">
+                        <div class="row g-2 text-center">
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Info Card -->
+                <div class="profile-card">
+                    <div class="card-body">
+                        <div class="section-title">
+                            <i class="fas fa-address-card me-2"></i>Contact Info
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <div class="info-label">Email</div>
+                                <div class="info-value">
+                                    <%= admin[0].email %>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon"><i class="fas fa-phone"></i></div>
+                            <div>
+                                <div class="info-label">Phone</div>
+                                <div class="info-value">
+                                    <%= admin[0].mobile %>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="info-icon"><i class="fas fa-calendar-alt"></i></div>
+                            <div>
+                                <div class="info-label">Member Since</div>
+                                <div class="info-value">
+                                    <%= admin[0].created_at %>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /col-lg-4 -->
+
+
+            <!-- ========== RIGHT COLUMN ========== -->
+            <div class="col-lg-8">
+
+                <!-- Edit Profile Form -->
+                <div class="profile-card">
+                    <div class="card-body">
+                        <div class="section-title">
+                            <i class="fas fa-user-edit me-2"></i>Edit Profile
+                        </div>
+                        <form action="/admin/update_profile" method="POST" enctype="multipart/form-data">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="hidden" name="admin_id" value="<%= admin[0].admin_id %>">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" name="firstname" value="<%= admin[0].firstname %>"
+                                        class="form-control">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" name="lastname" value="<%= admin[0].lastname %>"
+                                        class="form-control">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" name="email" class="form-control" value="<%= admin[0].email %>">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="text" name="mobile" class="form-control"
+                                        value="<%= admin[0].mobile %>">
+                                </div>
+
+
+                                <div class="col-md-12">
+                                    <label class="form-label">Profile Photo</label>
+                                    <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px;">
+                                        <img id="profilePhotoPreview" src="/uploads/<%= admin[0].image %>" alt="Preview"
+                                            style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:3px solid #ede9fb;">
+                                        <span class="text-muted" style="font-size:13px;">Upload a new photo (JPG,
+                                            PNG)</span>
+                                    </div>
+                                    <input type="file" name="image" value="<%= admin[0].image %>" class="form-control"
+                                        accept="image/*" onchange="previewProfilePhoto(this)">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Password</label>
+                                    <input type="text" name="pass" class="form-control" value="<%= admin[0].pass %>">
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-profile-save">
+                                        <i class="fas fa-save me-2"></i>Save Changes
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+
+
+
+            </div><!-- /col-lg-8 -->
+
+        </div><!-- /row -->
+
+    </div><!-- /.container -->
+
+
+    <script>
+        /* ---- Profile Photo Preview ---- */
+        function previewProfilePhoto(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('profilePhotoPreview').src = e.target.result;
+                    document.getElementById('sidebarAvatar').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+
+    </script>
+
+    <%- include("footer.ejs") %>

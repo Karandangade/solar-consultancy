@@ -1,0 +1,170 @@
+<%- include('navbar') %>
+
+    <style>
+        /* About Admin — page-specific only */
+        .about-admin {
+            padding: 0;
+            margin-top: 0;
+        }
+    </style>
+
+
+
+    <div class="container about-admin pb-4">
+
+        <form action="/admin/update_about" method="POST" enctype="multipart/form-data">
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <i class="fas fa-info-circle"></i>
+                About Us › Manage About Page Content
+            </div>
+
+            <!-- ============================= -->
+            <!-- Hero Section -->
+            <!-- ============================= -->
+            <div class="admin-page-card mt-4">
+                <div class="admin-section-title">Hero Section</div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="admin-form-label">Hero Title</label>
+                        <input type="text" name="hero_title"
+                            value="<%= about && about.length > 0 && about[0].title ? about[0].title : '' %>"
+                            class="form-control admin-form-control" placeholder="Enter hero title..." required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="admin-form-label">Hero Image</label>
+
+                        <div class="admin-image-preview-box mb-3">
+                            <% if(about && about.length> 0 && about[0].about_image){ %>
+                                <img id="heroImagePreview" src="/uploads/<%= about[0].about_image %>" alt="Hero Image">
+                                <% } else { %>
+                                    <img id="heroImagePreview" src="https://via.placeholder.com/320x180?text=Hero+Image"
+                                        alt="Preview">
+                                    <% } %>
+                        </div>
+
+                        <input type="file" name="hero_image" class="form-control"
+                            onchange="previewFile(this, 'heroImagePreview')">
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="admin-form-label">Hero Description</label>
+                        <textarea name="hero_description" rows="4" class="editor"
+                            placeholder="Enter hero description..."><%= about && about.length > 0 && about[0].description ? about[0].description : '' %></textarea>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Form Separator -->
+            <div class="form-separator"></div>
+
+            <!-- ============================= -->
+            <!-- Our Story Section -->
+            <!-- ============================= -->
+            <div class="admin-page-card mt-4">
+                <div class="admin-section-title">Our Story Section</div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="admin-form-label">Story Title</label>
+                        <input type="text" name="story_title"
+                            value="<%= about && about.length > 1 && about[1].title ? about[1].title : '' %>"
+                            class="form-control admin-form-control" placeholder="Enter story title..." required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="admin-form-label">Story Image</label>
+
+                        <div class="admin-image-preview-box mb-3">
+                            <% if(about && about.length> 1 && about[1].about_image){ %>
+                                <img id="storyImagePreview" src="/uploads/<%= about[1].about_image %>"
+                                    alt="Story Image">
+                                <% } else { %>
+                                    <img id="storyImagePreview"
+                                        src="https://via.placeholder.com/320x180?text=Story+Image" alt="Preview">
+                                    <% } %>
+                        </div>
+
+                        <input type="file" name="story_image" class="form-control"
+                            onchange="previewFile(this, 'storyImagePreview')">
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="admin-form-label">Story Description</label>
+                        <textarea name="story_description" rows="4" class="editor"
+                            placeholder="Enter story description..."><%= about && about.length > 1 && about[1].description ? about[1].description : '' %></textarea>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Form Separator -->
+            <div class="form-separator"></div>
+
+            <!-- ============================= -->
+            <!-- Mission and Values Section -->
+            <!-- ============================= -->
+            <div class="admin-page-card">
+                <div class="admin-section-title">Mission & Values Section</div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="admin-form-label">Mission Title</label>
+                        <input type="text" name="mission_title"
+                            value="<%= about && about.length > 2 && about[2].title ? about[2].title : '' %>"
+                            class="form-control admin-form-control" placeholder="Enter mission title..." required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="admin-form-label">Mission Image</label>
+
+                        <div class="admin-image-preview-box mb-3">
+                            <% if(about && about.length> 2 && about[2].about_image){ %>
+                                <img id="missionImagePreview" src="/uploads/<%= about[2].about_image %>"
+                                    alt="Mission Image">
+                                <% } else { %>
+                                    <img id="missionImagePreview"
+                                        src="https://via.placeholder.com/320x180?text=Mission+Image" alt="Preview">
+                                    <% } %>
+                        </div>
+
+                        <input type="file" name="mission_image" class="form-control"
+                            onchange="previewFile(this, 'missionImagePreview')">
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="admin-form-label">Mission Description</label>
+                        <textarea name="mission_description" rows="4" class="editor"
+                            placeholder="Enter mission description..."><%= about && about.length > 2 && about[2].description ? about[2].description : '' %></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center mb-3 mt-2">
+                <button type="submit" class="btn admin-btn-save">
+                    <i class="fa fa-save me-2"></i> Update About Page
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        function previewFile(input, previewId) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById(previewId).src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+
+    <%- include('footer') %>

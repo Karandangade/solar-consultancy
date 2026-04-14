@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login — Prakash Solar Energy</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            /* background: linear-gradient(135deg, #0f2027, #1e90ff 50%, #6f42c1 100%); */
+            background-image: url('https://as2.ftcdn.net/jpg/06/16/09/07/1000_F_616090739_ciP0LFRIZvbTNc8UjEdcljncCMqAIlp3.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+            padding: 20px;
+        }
+
+        /* Animated background blobs */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: .25;
+            z-index: 0;
+        }
+
+        body::before {
+            width: 500px;
+            height: 500px;
+            background: #6f42c1;
+            top: -100px;
+            left: -100px;
+            animation: float1 8s ease-in-out infinite;
+        }
+
+        body::after {
+            width: 400px;
+            height: 400px;
+            background: #1e90ff;
+            bottom: -80px;
+            right: -80px;
+            animation: float2 10s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+
+            0%,
+            100% {
+                transform: translate(0, 0)
+            }
+
+            50% {
+                transform: translate(40px, 30px)
+            }
+        }
+
+        @keyframes float2 {
+
+            0%,
+            100% {
+                transform: translate(0, 0)
+            }
+
+            50% {
+                transform: translate(-30px, -20px)
+            }
+        }
+
+        /* Card */
+        .login-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 440px;
+            background: rgba(255, 255, 255, .97);
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, .3);
+            overflow: hidden;
+        }
+
+        /* Card top banner */
+        .login-banner {
+            background: linear-gradient(90deg, #1e90ff, #6f42c1);
+            padding: 28px 32px 22px;
+            text-align: center;
+        }
+
+        .login-banner .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, .2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .login-banner h4 {
+            color: #fff;
+            font-weight: 800;
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .login-banner p {
+            color: rgba(255, 255, 255, .8);
+            font-size: 13px;
+            margin: 4px 0 0;
+        }
+
+        /* Body */
+        .login-body {
+            padding: 30px 32px 28px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #444;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .input-group-custom {
+            position: relative;
+        }
+
+        .input-group-custom .field-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6f42c1;
+            font-size: 15px;
+            z-index: 2;
+        }
+
+        .input-group-custom input {
+            padding-left: 38px;
+            border-radius: 10px !important;
+            border: 1.5px solid #ddd;
+            font-size: 14px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            transition: .3s;
+        }
+
+        .input-group-custom input:focus {
+            border-color: #6f42c1;
+            box-shadow: 0 0 0 .15rem rgba(111, 66, 193, .18);
+        }
+
+        .toggle-pass {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #aaa;
+            font-size: 15px;
+            z-index: 2;
+        }
+
+        .toggle-pass:hover {
+            color: #6f42c1;
+        }
+
+        /* Buttons */
+        .btn-login {
+            background: linear-gradient(90deg, #1e90ff, #6f42c1);
+            border: none;
+            border-radius: 10px;
+            padding: 11px;
+            font-weight: 700;
+            font-size: 15px;
+            color: #fff;
+            width: 100%;
+            transition: .3s;
+            letter-spacing: .3px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+            color: #fff;
+        }
+
+        .forgot-link {
+            font-size: 13px;
+            color: #6f42c1;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Alert */
+        .alert-msg {
+            border-radius: 8px;
+            font-size: 13px;
+            padding: 10px 14px;
+            display: none;
+            margin-bottom: 14px;
+        }
+
+        /* Panel toggle */
+        .panel {
+            display: none;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        /* OTP boxes */
+        .otp-input-group {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin: 14px 0;
+        }
+
+        .otp-input-group input {
+            width: 46px;
+            height: 50px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+            transition: .3s;
+        }
+
+        .otp-input-group input:focus {
+            border-color: #6f42c1;
+            box-shadow: 0 0 0 .12rem rgba(111, 66, 193, .2);
+        }
+
+        .back-link {
+            font-size: 13px;
+            color: #888;
+            cursor: pointer;
+        }
+
+        .back-link:hover {
+            color: #6f42c1;
+        }
+
+        /* Step dots */
+        .fp-steps {
+            display: flex;
+            gap: 0;
+            margin-bottom: 18px;
+        }
+
+        .fp-steps .fp-dot {
+            flex: 1;
+            text-align: center;
+        }
+
+        .fp-steps .fp-dot::before {
+            content: '';
+            display: block;
+            height: 3px;
+            background: #e0e0e0;
+            margin: 13px 0 6px;
+        }
+
+        .fp-steps .fp-dot:first-child::before {
+            display: none;
+        }
+
+        .fp-steps .fp-dot .dot-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            color: #888;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: .3s;
+        }
+
+        .fp-steps .fp-dot.active .dot-num,
+        .fp-steps .fp-dot.done .dot-num {
+            background: linear-gradient(135deg, #1e90ff, #6f42c1);
+            color: #fff;
+        }
+
+        .fp-steps .fp-dot .dot-lbl {
+            font-size: 10px;
+            color: #aaa;
+            margin-top: 3px;
+        }
+
+        .fp-steps .fp-dot.active .dot-lbl {
+            color: #6f42c1;
+            font-weight: 700;
+        }
+
+        .divider {
+            text-align: center;
+            font-size: 12px;
+            color: #ccc;
+            margin: 18px 0;
+            position: relative;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 42%;
+            height: 1px;
+            background: #eee;
+        }
+
+        .divider::before {
+            left: 0;
+        }
+
+        .divider::after {
+            right: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <!-- Banner -->
+        <div class="login-banner">
+            <div class="logo-icon"><i class="fas fa-solar-panel"></i></div>
+            <h4>Prakash Solar Energy</h4>
+            <p>Admin Control Panel</p>
+        </div>
+
+        <!-- ======================== LOGIN PANEL ======================== -->
+        <div class="login-body panel active" id="panelLogin">
+
+            <h5 class="fw-bold mb-1" style="color:#222;">Welcome back 👋</h5>
+            <p class="text-muted mb-4" style="font-size:13px;">Sign in to manage your admin panel</p>
+
+            <% if (typeof error !=='undefined' && error) { %>
+                <div class="alert-msg alert alert-danger" style="display:block;">
+                    <i class="fas fa-times-circle me-1"></i>
+                    <%= error %>
+                </div>
+                <% } %>
+
+                    <div class="alert-msg alert alert-danger" id="loginError"></div>
+
+                    <form action="/admin/save_login" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <div class="input-group-custom">
+                                <i class="fas fa-envelope field-icon"></i>
+                                <input type="email" name="email" class="form-control" id="loginEmail"
+                                    placeholder="admin@solarenergy.in" required autocomplete="email">
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label">Password</label>
+                            <div class="input-group-custom">
+                                <i class="fas fa-lock field-icon"></i>
+                                <input type="password" name="pass" class="form-control" id="loginPass"
+                                    placeholder="Enter your password" required autocomplete="current-password">
+                                <span class="toggle-pass" onclick="togglePass('loginPass', this)">
+                                    <i class="fas fa-eye"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end mb-4">
+                            <span class="forgot-link" onclick="showPanel('panelForgot')">
+                                <i class="fas fa-key me-1"></i>Forgot Password?
+                            </span>
+                        </div>
+
+                        <button type="submit" class="btn-login">
+                            <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                        </button>
+                    </form>
+
+        </div>
+
+
+        <!-- ======================== FORGOT PASSWORD PANEL ======================== -->
+        <div class="login-body panel" id="panelForgot">
+
+            <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="back-link" onclick="showPanel('panelLogin')">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Login
+                </span>
+            </div>
+
+            <h5 class="fw-bold mb-1" style="color:#222;">Forgot Password?</h5>
+            <p class="text-muted mb-3" style="font-size:13px;">Verify your email with OTP to reset your password.</p>
+
+            <!-- Step Indicator -->
+            <div class="fp-steps">
+                <div class="fp-dot active" id="fpDot1">
+                    <span class="dot-num">1</span>
+                    <div class="dot-lbl">Email</div>
+                </div>
+                <div class="fp-dot" id="fpDot2">
+                    <span class="dot-num">2</span>
+                    <div class="dot-lbl">OTP</div>
+                </div>
+                <div class="fp-dot" id="fpDot3">
+                    <span class="dot-num">3</span>
+                    <div class="dot-lbl">Reset</div>
+                </div>
+            </div>
+
+            <!-- FP Step 1: Email -->
+            <div id="fpStep1">
+                <div class="mb-3">
+                    <label class="form-label">Registered Email</label>
+                    <div class="input-group-custom">
+                        <i class="fas fa-envelope field-icon"></i>
+                        <input type="email" id="fpEmail" class="form-control" placeholder="admin@solarenergy.in">
+                    </div>
+                </div>
+                <div id="fpMsg1" class="alert-msg"></div>
+                <button type="button" class="btn-login" onclick="fpSendOTP()">
+                    <i class="fas fa-paper-plane me-2"></i>Send OTP
+                </button>
+            </div>
+
+
+
+            <!-- FP Step 2: OTP -->
+            <div id="fpStep2" style="display:none;">
+                <p style="font-size:13px;color:#555;" class="mb-1">
+                    OTP sent to <strong id="fpSentTo"></strong>
+                </p>
+                <p style="font-size:12px;color:#aaa;" class="mb-0">
+                    <i class="fas fa-clock me-1"></i>Expires in
+                    <span id="fpTimer" style="color:#6f42c1;font-weight:700;">02:00</span>
+                </p>
+                <div class="otp-input-group" id="fpOtpBoxes">
+                    <input type="text" maxlength="1" class="fp-otp-box" inputmode="numeric">
+                    <input type="text" maxlength="1" class="fp-otp-box" inputmode="numeric">
+                    <input type="text" maxlength="1" class="fp-otp-box" inputmode="numeric">
+                    <input type="text" maxlength="1" class="fp-otp-box" inputmode="numeric">
+                    <input type="text" maxlength="1" class="fp-otp-box" inputmode="numeric">
+                    <input type="text" maxlength="1" class="fp-otp-box" inputmode="numeric">
+                </div>
+                <div id="fpMsg2" class="alert-msg"></div>
+                <div class="d-flex align-items-center gap-3 flex-wrap mb-3">
+                    <button type="button" class="btn-login" style="width:auto;padding:10px 24px;"
+                        onclick="fpVerifyOTP()">
+                        <i class="fas fa-check-circle me-1"></i>Verify OTP
+                    </button>
+                    <span class="forgot-link" onclick="fpResendOTP()">
+                        <i class="fas fa-redo me-1"></i>Resend
+                    </span>
+                </div>
+            </div>
+
+
+
+
+            <!-- FP Step 3: New Password -->
+            <div id="fpStep3" style="display:none;">
+                <p class="text-muted mb-3" style="font-size:13px;">
+                    <i class="fas fa-check-circle text-success me-1"></i>OTP verified! Set your new password.
+                </p>
+                <form action="/admin/reset_password" method="POST">
+                    <input type="hidden" name="email" id="fpHiddenEmail">
+                    <div class="mb-3">
+                        <label class="form-label">New Password</label>
+                        <div class="input-group-custom">
+                            <i class="fas fa-lock field-icon"></i>
+                            <input type="password" name="new_password" id="fpNewPass" class="form-control"
+                                placeholder="Enter new password">
+                            <span class="toggle-pass" onclick="togglePass('fpNewPass', this)">
+                                <i class="fas fa-eye"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Confirm Password</label>
+                        <div class="input-group-custom">
+                            <i class="fas fa-lock field-icon"></i>
+                            <input type="password" name="confirm_password" id="fpConfirmPass" class="form-control"
+                                placeholder="Confirm new password">
+                            <span class="toggle-pass" onclick="togglePass('fpConfirmPass', this)">
+                                <i class="fas fa-eye"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div id="fpMsg3" class="alert-msg"></div>
+                    <button type="submit" class="btn-login" id="fpResetBtn" disabled>
+                        <i class="fas fa-key me-2"></i>Reset Password
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+    </div><!-- /.login-card -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        /* ---- Panel toggle ---- */
+        function showPanel(id) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        /* ---- Show/hide password ---- */
+        function togglePass(inputId, icon) {
+            const input = document.getElementById(inputId);
+            const isPass = input.type === 'password';
+            input.type = isPass ? 'text' : 'password';
+            icon.querySelector('i').className = isPass ? 'fas fa-eye-slash' : 'fas fa-eye';
+        }
+
+        /* ============================================================
+           FORGOT PASSWORD OTP FLOW
+        ============================================================ */
+        let fpTimerInterval = null;
+
+        function fpGoStep(n) {
+            [1, 2, 3].forEach(i => {
+                document.getElementById('fpStep' + i).style.display = (i === n) ? 'block' : 'none';
+                const dot = document.getElementById('fpDot' + i);
+                dot.classList.remove('active', 'done');
+                if (i < n) dot.classList.add('done');
+            });
+            document.getElementById('fpDot' + n).classList.add('active');
+        }
+
+        async function fpSendOTP() {
+            const email = document.getElementById('fpEmail').value.trim();
+            const msg = document.getElementById('fpMsg1');
+            if (!email || !email.includes('@')) {
+                showMsg(msg, 'danger', 'Please enter a valid email address.');
+                return;
+            }
+
+            showMsg(msg, 'success', '<i class="fas fa-spinner fa-spin me-1"></i>Sending OTP...');
+
+            try {
+                const res = await fetch('/admin/send_otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const data = await res.json();
+
+                if (data.status) {
+                    showMsg(msg, 'success', 'OTP sent! Check your email.');
+                    document.getElementById('fpSentTo').textContent = email;
+                    document.getElementById('fpHiddenEmail').value = email;
+                    setTimeout(() => {
+                        fpGoStep(2);
+                        fpStartTimer(300);
+                    }, 700);
+                } else {
+                    showMsg(msg, 'danger', data.message);
+                }
+            } catch (err) {
+                showMsg(msg, 'danger', 'Network error. Please try again.');
+            }
+        }
+
+        function fpStartTimer(seconds) {
+            clearInterval(fpTimerInterval);
+            const el = document.getElementById('fpTimer');
+            el.style.color = '#6f42c1';
+            let rem = seconds;
+            fpTimerInterval = setInterval(() => {
+                rem--;
+                const m = String(Math.floor(rem / 60)).padStart(2, '0');
+                const s = String(rem % 60).padStart(2, '0');
+                el.textContent = m + ':' + s;
+                if (rem <= 0) {
+                    clearInterval(fpTimerInterval);
+                    el.textContent = 'Expired';
+                    el.style.color = '#dc3545';
+                }
+            }, 1000);
+        }
+
+        async function fpResendOTP() {
+            document.querySelectorAll('.fp-otp-box').forEach(b => b.value = '');
+            const email = document.getElementById('fpSentTo').textContent;
+            const msg = document.getElementById('fpMsg2');
+            showMsg(msg, 'success', '<i class="fas fa-spinner fa-spin me-1"></i>Resending OTP...');
+            try {
+                const res = await fetch('/admin/send_otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const data = await res.json();
+                if (data.status) {
+                    showMsg(msg, 'success', 'OTP resent successfully.');
+                    fpStartTimer(300);
+                    document.querySelectorAll('.fp-otp-box')[0].focus();
+                } else {
+                    showMsg(msg, 'danger', data.message);
+                }
+            } catch (err) {
+                showMsg(msg, 'danger', 'Network error. Please try again.');
+            }
+        }
+
+        async function fpVerifyOTP() {
+            const entered = [...document.querySelectorAll('.fp-otp-box')].map(b => b.value).join('');
+            const msg = document.getElementById('fpMsg2');
+            if (entered.length < 6) {
+                showMsg(msg, 'danger', 'Please enter all 6 digits.');
+                return;
+            }
+
+            showMsg(msg, 'success', '<i class="fas fa-spinner fa-spin me-1"></i>Verifying OTP...');
+
+            try {
+                const email = document.getElementById('fpSentTo').textContent;
+                const res = await fetch('/admin/verify_otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, otp: entered })
+                });
+                const data = await res.json();
+
+                if (data.status) {
+                    showMsg(msg, 'success', 'OTP verified!');
+                    clearInterval(fpTimerInterval);
+                    setTimeout(() => fpGoStep(3), 600);
+                } else {
+                    showMsg(msg, 'danger', data.message);
+                    document.querySelectorAll('.fp-otp-box').forEach(b => b.value = '');
+                    document.querySelectorAll('.fp-otp-box')[0].focus();
+                }
+            } catch (err) {
+                showMsg(msg, 'danger', 'Network error. Please try again.');
+            }
+        }
+
+        /* ---- OTP box auto-advance ---- */
+        document.querySelectorAll('.fp-otp-box').forEach((box, i, boxes) => {
+            box.addEventListener('input', function () {
+                this.value = this.value.replace(/\D/g, '');
+                if (this.value && i < boxes.length - 1) boxes[i + 1].focus();
+            });
+            box.addEventListener('keydown', function (e) {
+                if (e.key === 'Backspace' && !this.value && i > 0) boxes[i - 1].focus();
+            });
+        });
+
+        /* ---- Reset password match check ---- */
+        const fpNewPass = document.getElementById('fpNewPass');
+        const fpConfirmPass = document.getElementById('fpConfirmPass');
+        const fpResetBtn = document.getElementById('fpResetBtn');
+        const fpMsg3 = document.getElementById('fpMsg3');
+
+        function fpCheckPass() {
+            if (!fpConfirmPass.value) { fpMsg3.style.display = 'none'; fpResetBtn.disabled = true; return; }
+            if (fpNewPass.value === fpConfirmPass.value && fpNewPass.value.length >= 6) {
+                showMsg(fpMsg3, 'success', 'Passwords match ✓');
+                fpResetBtn.disabled = false;
+            } else {
+                showMsg(fpMsg3, 'danger',
+                    fpNewPass.value !== fpConfirmPass.value ? 'Passwords do not match.' : 'Minimum 6 characters required.');
+                fpResetBtn.disabled = true;
+            }
+        }
+        fpNewPass.addEventListener('input', fpCheckPass);
+        fpConfirmPass.addEventListener('input', fpCheckPass);
+
+        /* ---- Helper ---- */
+        function showMsg(el, type, text) {
+            el.className = 'alert-msg alert alert-' + type;
+            el.innerHTML = (type === 'success'
+                ? '<i class="fas fa-check-circle me-1"></i>'
+                : '<i class="fas fa-times-circle me-1"></i>') + text;
+            el.style.display = 'block';
+        }
+    </script>
+</body>
+
+</html>

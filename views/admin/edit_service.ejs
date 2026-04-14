@@ -1,0 +1,169 @@
+<%- include('navbar') %>
+
+    <style>
+        /* Edit Service Admin — page-specific only */
+        .edit-service-admin {
+            padding: 0;
+            margin-top: 0;
+        }
+
+        /* Tag hint */
+        .tag-hint {
+            font-size: 12px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        /* Unique buttons for edit page */
+        .btn-update {
+            background: linear-gradient(90deg, #1e90ff, #6f42c1);
+            border: none;
+            padding: 11px 35px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        .btn-update:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+            color: #fff;
+        }
+
+        .btn-back {
+            background: #f0f0f0;
+            border: none;
+            padding: 11px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #555;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-back:hover {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        @media(max-width: 768px) {
+
+            .btn-update,
+            .btn-back {
+                width: 100%;
+                padding: 12px;
+                text-align: center;
+                display: block;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+
+
+    <div class="container edit-service-admin pb-4">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <i class="fas fa-edit"></i>
+            Services › Edit Service
+        </div>
+
+        <% var s=services && services[0] ? services[0] : {} %>
+
+            <form action="/admin/update_service" method="POST" enctype="multipart/form-data">
+
+                <div class="admin-page-card mt-4">
+                    <div class="admin-section-title">Edit Service Details</div>
+
+                    <input type="hidden" name="service_id" value="<%= s.service_id %>">
+
+                    <div class="row g-4">
+
+                        <!-- Service Badge -->
+                        <div class="col-md-6">
+                            <label class="admin-form-label">Service Badge</label>
+                            <input type="text" name="service_badge" class="form-control"
+                                placeholder="e.g. Most Popular, New, Best Value..." value="<%= s.service_badge || '' %>"
+                                required>
+                        </div>
+
+                        <!-- Title -->
+                        <div class="col-md-6">
+                            <label class="admin-form-label">Service Title</label>
+                            <input type="text" name="title" class="form-control" placeholder="Enter service title..."
+                                value="<%= s.title || '' %>" required>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="col-md-12">
+                            <label class="admin-form-label">Description</label>
+                            <textarea name="description" rows="5" class="form-control editor"
+                                placeholder="Enter service description..."><%= s.description || '' %></textarea>
+                        </div>
+
+                        <!-- Service Type List -->
+                        <div class="col-md-12">
+                            <label class="admin-form-label">Service Highlight Section Line</label>
+                            <input type="text" name="highlight_line" class="form-control"
+                                placeholder="e.g.which line you want to highlight"
+                                value="<%= s.highlight_line || '' %>">
+                            <div class="tag-hint">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Enter service types separated by commas (e.g. Residential, Commercial, Industrial)
+                            </div>
+                        </div>
+
+                        <!-- Current Image -->
+                        <div class="col-md-12">
+                            <label class="admin-form-label">Current Image</label>
+                            <div class="admin-image-preview-box mb-3">
+                                <% if(s.image) { %>
+                                    <img id="editImagePreview" src="/uploads/<%= s.image %>" alt="<%= s.title %>">
+                                    <% } else { %>
+                                        <img id="editImagePreview"
+                                            src="https://via.placeholder.com/320x180?text=No+Image" alt="Preview">
+                                        <% } %>
+                            </div>
+                            <label class="admin-form-label">Change Image <span
+                                    class="text-muted fw-normal">(Optional)</span></label>
+                            <input type="file" name="image" class="form-control"
+                                onchange="previewFile(this, 'editImagePreview')">
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-flex justify-content-center gap-3 mb-3 mt-2 flex-wrap">
+                    <a href="/admin/service" class="btn-back">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Services
+                    </a>
+                    <button type="submit" class="btn btn-update">
+                        <i class="fas fa-save me-2"></i>Update Service
+                    </button>
+                </div>
+
+            </form>
+
+    </div>
+
+
+    <script>
+        function previewFile(input, previewId) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const img = document.getElementById(previewId);
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+
+    <script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+
+    <%- include('footer') %>

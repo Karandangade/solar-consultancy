@@ -1,0 +1,333 @@
+<%- include('navbar') %>
+
+    <style>
+        .solar-settings-admin {
+            padding: 0;
+        }
+
+        .setting-preview-card {
+            background: linear-gradient(135deg, #f0f9ff, #e8f4ff);
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(14, 94, 126, 0.12);
+            transition: 0.3s;
+        }
+
+        .setting-preview-card:hover {
+            box-shadow: 0 6px 20px rgba(14, 94, 126, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .setting-preview-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #0b3954, #0e5e7e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .setting-preview-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 3px;
+        }
+
+        .setting-preview-value {
+            font-size: 22px;
+            font-weight: 800;
+            color: #0b3954;
+            line-height: 1;
+        }
+
+        .history-table th {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .history-table td {
+            font-size: 13px;
+        }
+    </style>
+
+    <div class="container-fluid solar-settings-admin pb-4">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <i class="fas fa-solar-panel"></i> Solar Calculator Settings
+        </div>
+
+        <div class="row">
+
+            <!-- Current Settings Preview -->
+            <div class="col-lg-4 mb-4">
+                <div class="admin-page-card h-100">
+                    <div class="admin-section-title">
+                        <i class="fas fa-eye me-2"></i>Current Settings
+                    </div>
+
+                    <div class="setting-preview-card">
+                        <div class="setting-preview-icon"><i class="fas fa-rupee-sign"></i></div>
+                        <div>
+                            <div class="setting-preview-label">Cost per kW</div>
+                            <div class="setting-preview-value">₹<%= (s.costPerKW || 0).toLocaleString('en-IN') %>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setting-preview-card">
+                        <div class="setting-preview-icon"><i class="fas fa-home"></i></div>
+                        <div>
+                            <div class="setting-preview-label">Roof Area per kW (sq.ft)</div>
+                            <div class="setting-preview-value">
+                                <%= s.roofPerKW || 0 %> sq.ft
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setting-preview-card">
+                        <div class="setting-preview-icon"><i class="fas fa-percent"></i></div>
+                        <div>
+                            <div class="setting-preview-label">EMI Interest Rate</div>
+                            <div class="setting-preview-value">
+                                <%= s.interestRate || 0 %>%
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setting-preview-card">
+                        <div class="setting-preview-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <div>
+                            <div class="setting-preview-label">EMI Tenure</div>
+                            <div class="setting-preview-value">
+                                <%= s.emiTenure || 0 %> Years
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setting-preview-card">
+                        <div class="setting-preview-icon"><i class="fas fa-leaf"></i></div>
+                        <div>
+                            <div class="setting-preview-label">Subsidy (≤1 kW)</div>
+                            <div class="setting-preview-value">₹<%= (s.subsidy1 || 0).toLocaleString('en-IN') %>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setting-preview-card">
+                        <div class="setting-preview-icon"><i class="fas fa-leaf"></i></div>
+                        <div>
+                            <div class="setting-preview-label">Subsidy (≤2.5 kW)</div>
+                            <div class="setting-preview-value">₹<%= (s.subsidy2 || 0).toLocaleString('en-IN') %>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setting-preview-card">
+                        <div class="setting-preview-icon"><i class="fas fa-leaf"></i></div>
+                        <div>
+                            <div class="setting-preview-label">Subsidy (>2.5 kW)</div>
+                            <div class="setting-preview-value">₹<%= (s.subsidy3 || 0).toLocaleString('en-IN') %>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Update Form -->
+            <div class="col-lg-8 mb-4">
+                <div class="admin-page-card">
+                    <div class="admin-section-title">
+                        <i class="fas fa-edit me-2"></i>Update Calculator Settings
+                    </div>
+
+                    <form action="/admin/update_solar_settings" method="POST">
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="admin-form-label"><i class="fas fa-rupee-sign me-1 text-primary"></i>Cost
+                                    per kW (₹)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" name="costPerKW" class="form-control"
+                                        value="<%= s.costPerKW || '' %>" placeholder="e.g. 55000" min="0" step="100"
+                                        required>
+                                    <span class="input-group-text">/kW</span>
+                                </div>
+                                <small class="text-muted">Total system cost per kilowatt installed</small>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="admin-form-label"><i class="fas fa-home me-1 text-success"></i>Roof Area
+                                    per kW (sq.ft)</label>
+                                <div class="input-group">
+                                    <input type="number" name="roofPerKW" class="form-control"
+                                        value="<%= s.roofPerKW || '' %>" placeholder="e.g. 100" min="0" step="1"
+                                        required>
+                                    <span class="input-group-text">sq.ft</span>
+                                </div>
+                                <small class="text-muted">Rooftop area required per kW of capacity</small>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="admin-form-label"><i class="fas fa-percent me-1 text-warning"></i>EMI
+                                    Interest Rate (% p.a.)</label>
+                                <div class="input-group">
+                                    <input type="number" name="interestRate" class="form-control"
+                                        value="<%= s.interestRate || '' %>" placeholder="e.g. 7" min="0" max="30"
+                                        step="0.1" required>
+                                    <span class="input-group-text">% p.a.</span>
+                                </div>
+                                <small class="text-muted">Annual interest rate for EMI calculation</small>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="admin-form-label"><i class="fas fa-calendar-alt me-1 text-danger"></i>EMI
+                                    Tenure (Years)</label>
+                                <div class="input-group">
+                                    <input type="number" name="emiTenure" class="form-control"
+                                        value="<%= s.emiTenure || '' %>" placeholder="e.g. 5" min="1" max="25" step="1"
+                                        required>
+                                    <span class="input-group-text">Years</span>
+                                </div>
+                                <small class="text-muted">Loan repayment period in years</small>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-separator">
+                                    <span class="text-muted" style="font-size:13px;font-weight:600;">
+                                        <i class="fas fa-leaf me-1 text-success"></i>Government Subsidy Slabs
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="admin-form-label"><i
+                                        class="fas fa-solar-panel me-1 text-success"></i>Subsidy — ≤ 1 kW (₹)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" name="subsidy1" class="form-control"
+                                        value="<%= s.subsidy1 || '' %>" placeholder="e.g. 30000" min="0" step="100"
+                                        required>
+                                </div>
+                                <small class="text-muted">System size up to 1 kW</small>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="admin-form-label"><i
+                                        class="fas fa-solar-panel me-1 text-warning"></i>Subsidy — ≤ 2.5 kW (₹)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" name="subsidy2" class="form-control"
+                                        value="<%= s.subsidy2 || '' %>" placeholder="e.g. 60000" min="0" step="100"
+                                        required>
+                                </div>
+                                <small class="text-muted">System size 1 – 2.5 kW</small>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="admin-form-label"><i
+                                        class="fas fa-solar-panel me-1 text-primary"></i>Subsidy — > 2.5 kW (₹)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" name="subsidy3" class="form-control"
+                                        value="<%= s.subsidy3 || '' %>" placeholder="e.g. 78000" min="0" step="100"
+                                        required>
+                                </div>
+                                <small class="text-muted">System size above 2.5 kW</small>
+                            </div>
+
+                        </div>
+
+                        <div class="form-separator"></div>
+
+                        <div class="text-center">
+                            <button type="submit" class="btn admin-btn-save">
+                                <i class="fas fa-save me-2"></i>Update Settings
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Change History -->
+                <div class="admin-page-card mt-4">
+                    <div class="admin-section-title">
+                        <i class="fas fa-history me-2"></i>Recent Changes (Last 10)
+                    </div>
+
+                    <% if (history && history.length> 0) { %>
+                        <div class="table-responsive">
+                            <table class="table table-hover history-table align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Date &amp; Time</th>
+                                        <th>Cost/kW</th>
+                                        <th>Roof/kW</th>
+                                        <th>Interest</th>
+                                        <th>Tenure</th>
+                                        <th>Sub1</th>
+                                        <th>Sub2</th>
+                                        <th>Sub3</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% history.forEach((h, i)=> { %>
+                                        <tr>
+                                            <td><span class="badge bg-secondary">
+                                                    <%= i + 1 %>
+                                                </span></td>
+                                            <td>
+                                                <i class="fas fa-clock text-muted me-1"></i>
+                                                <%= new Date(h.changed_at).toLocaleString('en-IN', { day:'2-digit',
+                                                    month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' })
+                                                    %>
+                                            </td>
+                                            <td>₹<%= Number(h.costPerKW).toLocaleString('en-IN') %>
+                                            </td>
+                                            <td>
+                                                <%= h.roofPerKW %>
+                                            </td>
+                                            <td>
+                                                <%= h.interestRate %>%
+                                            </td>
+                                            <td>
+                                                <%= h.emiTenure %>yr
+                                            </td>
+                                            <td>₹<%= Number(h.subsidy1).toLocaleString('en-IN') %>
+                                            </td>
+                                            <td>₹<%= Number(h.subsidy2).toLocaleString('en-IN') %>
+                                            </td>
+                                            <td>₹<%= Number(h.subsidy3).toLocaleString('en-IN') %>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                        <% } else { %>
+                            <div class="text-center text-muted py-4">
+                                <i class="fas fa-history fa-2x mb-2 d-block opacity-25"></i>
+                                No history yet — update settings to start tracking changes.
+                            </div>
+                            <% } %>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <%- include('footer') %>
